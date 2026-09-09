@@ -1,6 +1,6 @@
 ---
 title: "Task List UX/UI Improvements"
-date: "2026-09-8"
+date: "2026-09-08"
 summary: "Redesigned a CRM's Task List page"
 tags:
   - "AngularJS"
@@ -80,5 +80,3 @@ Searching on multiple fields at once silently returned zero results. The request
 "Clear Filters" and switching between quick-view segments only worked the first time, then the whole panel stopped responding. Traced it to an AngularJS infinite-digest loop caused by a template calling a function that rebuilt its data on every single check.
 
 A default filter was permanently hard-coded to hide completed tasks from every search and from the default view, so finished work effectively disappeared and could never be found again. Removed it — completed tasks now show like any other status.
-
-</content>
