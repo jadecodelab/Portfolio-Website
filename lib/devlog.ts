@@ -5,6 +5,10 @@ export type OrderedDevlogPost = {
 
 export const orderedDevlogPosts = [
   {
+    slug: "mcs-task-list",
+    title: "Task List UX/UI Improvements",
+  },
+  {
     slug: "weather-app",
     title: "Weather App",
   },
