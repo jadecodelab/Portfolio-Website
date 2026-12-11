@@ -5,6 +5,10 @@ export type OrderedProject = {
 
 export const orderedProjects = [
   {
+    slug: "online-food-delivery-app",
+    title: "Online Food Delivery System",
+  },
+  {
     slug: "personalized-birthday-card",
     title: "Personalized Birthday Card",
   },

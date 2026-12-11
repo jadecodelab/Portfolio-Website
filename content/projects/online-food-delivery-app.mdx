@@ -1,0 +1,100 @@
+---
+title: "Online Food Delivery System"
+date: "2026-12-10"
+summary: "A MySQL-backed food delivery web app with menu search, customer management, transactional order placement, and sales reports, built on a normalized schema designed from an ER model."
+tags:
+  - Full-stack
+  - Database design
+  - Course project
+stack:
+  - MySQL
+  - SQL
+  - Node.js
+  - Express
+  - JavaScript
+  - HTML/CSS
+links:
+  - label: "GitHub"
+    href: "https://github.com/jadecodelab/online-food-delivery-app"
+  - label: "Demo video"
+    href: "https://1drv.ms/v/c/1fe59d007c8bd62d/IQCZ9LqPsH-JR7bA3pIITqppAdzFS0GpnBMYBgfIdSmgIag?e=tnyubO"
+featured: true
+---
+
+## Project details
+
+- **Role:** Solo developer: database design, backend, and front end
+- **Context:** Individual project for my Database Architecture course
+- **Duration:** Fall 2026 semester
+- **Status:** Course version complete; UX/UI redesign in progress
+
+## Problem
+
+My goal was to design a relational database for an online food delivery service and prove the design works by building a real application on top of it. Customers browse menus and place orders, restaurants manage what they sell, and staff track each order from placed to delivered and review sales.
+
+That meant my schema had to do more than store data. It needed to protect data integrity, stay normalized, and still answer business questions like "which restaurant earns the most?" with clean SQL.
+
+## Approach
+
+I started with an ER model before writing any code. My diagram has six entities: Customer, Restaurant, MenuItem, Order, OrderStatus, and an associative OrderItem entity that resolves the many-to-many relationship between orders and menu items.
+
+![ER diagram of the Online Food Delivery System](/projects/online-food-delivery-app/er-diagram.png)
+
+From the model I built a MySQL schema, then a Node.js and Express server with a browser front end that covers the full workflow: search, insert, update, multi-table queries, and summary reports.
+
+## Key features
+
+- **Search and filter** menu items by keyword, restaurant, price range, and availability. Orders filter by customer, status, restaurant, and date range, and customers by name, email, or phone.
+- **Place an order** across `ORDERS` and `ORDER_ITEM` in a single transaction, so an order never exists without its items.
+- **Edit records:** update customers, menu items, and order status.
+- **Order list** that joins five tables (orders, customers, restaurants, statuses, and order items) into one view.
+- **Sales reports:** revenue by restaurant, top-selling items, and customer spending, using `GROUP BY` with `COUNT`, `SUM`, `AVG`, `MAX`, and `HAVING`.
+- **Responsive layout** with a mobile menu.
+
+## Screenshots
+
+![Orders page with search filters and a list of orders showing totals and status badges](/projects/online-food-delivery-app/orders.png)
+
+*Orders: filter by customer, status, restaurant, and date. Each row joins five tables, and totals are computed in SQL.*
+
+![Menu search page with keyword, restaurant, availability, and price filters above a table of menu items](/projects/online-food-delivery-app/menu.png)
+
+*Menu search: keyword, restaurant, availability, and price-range filters across 39 items from 7 restaurants.*
+
+![Reports page showing revenue by restaurant with order counts, average order, and largest order](/projects/online-food-delivery-app/reports.png)
+
+*Reports: revenue by restaurant, calculated with `GROUP BY`, `COUNT`, `SUM`, `AVG`, and `MAX`.*
+
+![Customers page with a search box and a table of customers with links to their order history](/projects/online-food-delivery-app/customers.png)
+
+*Customers: search by name, email, or phone, with a link to each customer's order history.*
+
+## Database design decisions
+
+**Normalized to 3NF (and BCNF).** I removed stored derived values such as an order total and line subtotal. Those are calculated in SQL when needed, so they can never drift out of sync with the items.
+
+**A lookup table for order status.** Status moved from free text to an `ORDER_STATUS` table (Placed, Preparing, Out for Delivery, Delivered, Cancelled). That prevents typos and keeps reports consistent.
+
+**Price snapshots.** `ORDER_ITEM` stores `PriceAtOrderTime`, so changing a menu price later does not rewrite the history of past orders.
+
+**Integrity in the schema.** Foreign keys use `ON DELETE RESTRICT` to protect order history, while order items cascade with their order. `CHECK` constraints enforce valid emails, non-blank names, non-negative prices, and positive quantities, and a composite unique key stops a restaurant from listing the same item twice.
+
+## Challenges
+
+The trickiest rule was that every order must come from a single restaurant. That spans several tables, so the schema alone can't express it. I enforced it inside the place-order transaction, reading the menu items with `SELECT … FOR SHARE` so they can't change while the order is being written.
+
+Error handling was my other focus. Validation runs in both the browser and the server, and the server translates MySQL errors such as duplicate keys (1062) and invalid foreign keys (1452) into clear messages instead of raw database errors. Every user-supplied value goes through a parameterized query to prevent SQL injection.
+
+## Testing
+
+The server includes 31 automated API tests covering the search, insert, update, and report endpoints, along with a written test plan. A seed script loads realistic sample data, and the schema can be reset at any time by re-running the setup scripts.
+
+## What's next
+
+The course version focused on the database, so the interface is functional but plain. My next step is a UX/UI redesign that draws on my design background: clearer navigation between menus, orders, and reports, a smoother ordering flow, and a more polished visual style.
+
+After that, I'd deploy it with a hosted MySQL database so it can be tried without a local setup, add authentication so customers and staff see different views, and move the single-restaurant rule into a stored procedure so it is enforced closer to the data.
+
+## What I learned
+
+This project showed me how much of an application's reliability comes from the database design. Choosing what *not* to store, like totals, removed a whole class of bugs. Constraints and transactions caught mistakes that would otherwise need application code to catch.
