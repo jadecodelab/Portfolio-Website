@@ -1,0 +1,129 @@
+---
+title: "The Grooming Book: Pet Grooming CRM"
+date: "2026-12-08"
+summary: "A CRM for pet grooming businesses that brings client and pet profiles, appointment scheduling, grooming history, and reporting into one place, taken from requirements to a high-fidelity Figma prototype."
+tags:
+  - Software engineering
+  - UX/UI design
+  - Course project
+stack:
+  - Requirements analysis
+  - User stories
+  - Figma
+  - Prototyping
+links:
+  - label: "Demo video"
+    href: "https://drive.google.com/file/d/1uiIK74-4_f-tNHbz_6gyh9LgH_XzTke9/view?usp=sharing"
+  - label: "Figma prototype"
+    href: "https://www.figma.com/proto/qziBl3NMd0AqryUOvmwg2l/The-Grooming-Book?node-id=22-658&p=f&t=IJ3VV5IBXrdt4tX8-1&scaling=min-zoom&content-scaling=fixed&page-id=22%3A3&starting-point-node-id=22%3A658"
+
+featured: true
+---
+
+## Project details
+
+- **Role:** Solo: requirements, system design, and UX/UI design
+- **Context:** Individual project for my Software Engineering course
+- **Duration:** Fall 2026 semester
+
+![The Grooming Book dashboard showing today's appointments, the pet currently in progress, upcoming bookings, and popular services](/projects/pet-grooming-crm/dashboard.png)
+
+## Problem
+
+Many small grooming salons run on paper records, spreadsheets, and memory. Client details live in one place, appointments in another, and a pet's allergies or nervous behavior often live only in a groomer's head. That leads to double-booked groomers, missed appointments, and pets getting the wrong treatment.
+
+I wanted to design one system where staff can see a client, their pets, the pets' grooming history, and the day's schedule together, simple enough to use while a dog is on the table.
+
+## Approach
+
+I treated this as a full software engineering process rather than starting with screens. I began with a project proposal, used existing grooming software as a reference point, and deliberately simplified it to the features a small salon needs every day.
+
+From there I wrote the requirements as user stories for three roles: business owner, employee, and groomer. Then I prioritized them. The first eight requirements cover the core daily workflow: clients, pets, services, scheduling, conflict prevention, status tracking, grooming notes, and secure logins. Reminders and the reports dashboard add business value, but the system still works without them, so they came last.
+
+With the requirements set, I designed the product in Figma as a clickable, high-fidelity prototype.
+
+## Key requirements
+
+- **Client and pet profiles.** Each client links to one or more pets. Pet profiles hold the details a groomer needs before touching the animal: breed, age, weight, behavior, allergies, grooming preferences, and special care instructions.
+- **Appointment scheduling.** Staff book a specific client, pet, service, groomer, date, and time, and can edit, cancel, or reschedule.
+- **Conflict prevention.** Before confirming a booking, the system checks the groomer's availability. If the groomer is already booked at that time, the booking is blocked with a clear error message, and unavailable time slots are flagged up front.
+- **Status tracking.** Every visit moves through defined statuses: Requested, Confirmed, Checked In, In Progress, Ready for Pickup, Completed, Cancelled, and No-Show.
+- **Grooming history.** After each visit the groomer records the service, notes, and follow-up recommendations, so the next groomer knows what worked.
+- **Roles and authentication.** Administrators manage users, services, and business settings. Employees manage clients, pets, and appointments.
+- **Reminders and reports.** Reminders are attached to upcoming appointments, and a dashboard summarizes the day, new clients, popular services, and revenue.
+
+Each requirement was written as a user story with clear acceptance criteria. Here is the one for conflict prevention:
+
+> **User story:** As an employee, I want the system to check groomer availability before confirming an appointment so that two appointments are not scheduled for the same groomer at the same time.
+>
+> **Acceptance criteria:** The system displays an error message when the selected groomer is already assigned to another appointment during that time.
+
+## Design
+
+![Clients and Pets page listing each client with contact details, their connected pets, and next appointment](/projects/pet-grooming-crm/clients-pets.png)
+
+_Clients & Pets: every client is shown with their pets and next appointment, so staff can go from a phone call to a booking in one place._
+
+The dashboard is built around the question a groomer asks first thing in the morning: what's happening today? It shows how many appointments are left, which pet is in the chair right now along with its grooming note ("Sensitive ears. Use low dryer."), and what's coming up next. Unconfirmed appointments are highlighted with a one-click reminder.
+
+![Day view of the calendar with one column per groomer, color-coded appointment statuses, and open time slots marked as available](/projects/pet-grooming-crm/calendar.png)
+
+_Calendar: one column per groomer, so staff can see everyone's day side by side. Open gaps are shown as available slots that can be booked directly._
+
+The calendar is where the scheduling rules become visible. Each groomer gets their own column, every appointment shows its full time range and status, and the gaps between bookings appear as "available" slots with a button to add an appointment. Staff book into time that is actually free instead of guessing and waiting for an error.
+
+The visual style is calm and warm, with soft greens, plenty of white space, and pet photos throughout, so the tool feels friendly for staff who use it all day.
+
+![Login screen with a role selector for Administrator or Grooming Employee](/projects/pet-grooming-crm/login.png)
+
+_Login: users choose their role, which maps directly to the permission requirements._
+
+## Following one appointment
+
+To test the status-tracking requirement, I prototyped a single visit from request to pickup: Nala, a shy miniature poodle on her first visit. Every status uses the same appointment page, and only the parts that need to change do. The status badge, a banner that explains what is happening, and one primary button always point to the next step.
+
+![Appointment request page for Nala marked Unconfirmed, with Confirm Appointment, Reschedule, and Decline Request buttons, the owner's note, and special care instructions](/projects/pet-grooming-crm/status-1-requested.png)
+
+_1. Requested: a warning reminds staff to check availability before accepting. The owner's note and special-care instructions are visible before anyone says yes._
+
+![Nala's appointment marked Confirmed, with a Check In button](/projects/pet-grooming-crm/status-2-confirmed.png)
+
+_2. Confirmed: the banner restates who, when, and with which groomer. The main action becomes Check In._
+
+![Nala's appointment marked Checked In, with Start Service and Undo Check-In buttons](/projects/pet-grooming-crm/status-3-checked-in.png)
+
+_3. Checked in: Start Service is the next step, and Undo Check-In covers mistakes at the front desk._
+
+![Nala's appointment marked In Progress, with a Mark Ready for Pickup button](/projects/pet-grooming-crm/status-4-in-progress.png)
+
+_4. In progress: the groomer marks Nala ready for pickup when the Full Groom is finished._
+
+![Nala's appointment marked Ready for Pickup, noting that an automatic message was sent to the owner](/projects/pet-grooming-crm/status-5-ready-for-pickup.png)
+
+_5. Ready for pickup: the owner is messaged automatically, and staff mark Nala as picked up when she leaves._
+
+![Nala's appointment marked Completed, with the visit now listed in her grooming history](/projects/pet-grooming-crm/status-6-completed.png)
+
+_6. Completed: the visit is saved to Nala's grooming history, so her next groomer starts with context._
+
+Destructive actions narrow as the visit moves forward. Decline and Cancel are available early, Undo Check-In right after arrival, and only forward steps once grooming starts. That keeps one wrong click from undoing a visit that is already underway.
+
+## Challenges
+
+The hardest part was the scheduling rules. "Don't double-book a groomer" sounds simple, but it has to work for appointments of different lengths, reschedules, and cancellations. I specified the rule in terms of time ranges, not start times: two appointments for the same groomer conflict whenever their time ranges overlap. In the calendar design, I showed open time as bookable slots in each groomer's column, so the conflict error becomes a last line of defense rather than the main experience.
+
+![Add Appointment dialog showing a scheduling conflict warning for the selected groomer, with the Confirm Appointment button disabled](/projects/pet-grooming-crm/scheduling-conflict.png)
+
+_Scheduling conflict: the warning names the groomer and the exact time they're already booked, and Confirm stays disabled until the conflict is resolved._
+
+When a conflict does happen, the booking form handles it right away. The groomer and time fields are highlighted, the warning says exactly who is booked and when ("Jamie Davis is already booked from 12:15 PM to 1:15 PM"), and the Confirm button stays disabled with a note explaining why. Behind the dialog, the clashing appointment on the calendar is marked unavailable. The same form also brings up the pet's care note ("Handle paws gently") while staff are booking, so the special-care requirement shows up at the moment it matters.
+
+Scope was the other challenge. Grooming software can do a lot, and it was tempting to include everything. Prioritizing the requirements early made it clear what to design in depth and what could wait.
+
+## What's next
+
+The next step is building it: a full-stack app with a relational database for clients, pets, appointments, and services, with the conflict check enforced on the server. I'd also add the weekly and monthly calendar views and automated reminder messages.
+
+## What I learned
+
+This project showed me how much clearer the design becomes when the requirements come first. Writing user stories forced me to think about who is using each screen and why, and prioritizing them kept the prototype focused. Designing the scheduling rules carefully also showed me that some of the most important parts of a product are rules the user never sees until something goes wrong.

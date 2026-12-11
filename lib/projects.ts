@@ -9,6 +9,10 @@ export const orderedProjects = [
     title: "Online Food Delivery System",
   },
   {
+    slug: "pet-grooming-crm",
+    title: "The Grooming Book: Pet Grooming CRM",
+  },
+  {
     slug: "personalized-birthday-card",
     title: "Personalized Birthday Card",
   },

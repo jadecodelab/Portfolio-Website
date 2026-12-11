@@ -82,7 +82,7 @@ export default async function ProjectPage({
         ))}
       </div>
 
-      <div className="mt-10 space-y-6 border-t border-ink/10 pt-10 text-base leading-7 text-charcoal [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-ink [&_p]:leading-7 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
+      <div className="mt-10 space-y-6 border-t border-ink/10 pt-10 text-base leading-7 text-charcoal [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-ink [&_p]:leading-7 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_blockquote]:space-y-3 [&_blockquote]:rounded-r-md [&_blockquote]:border-l-4 [&_blockquote]:border-jade-deep [&_blockquote]:bg-jade-soft/10 [&_blockquote]:px-5 [&_blockquote]:py-4">
         {project.content}
       </div>
 
