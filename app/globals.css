@@ -24,6 +24,60 @@ a {
   text-underline-offset: 4px;
 }
 
+/* ---------- Motion ---------- */
+
+/* Entrance on page load, for content above the fold. Stagger with style={{ "--enter-delay": "120ms" }} */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.motion-enter {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/*
+ * Scroll reveal: elements with data-reveal fade up when they scroll into view.
+ * Hidden only once components/ScrollReveal.tsx is running and adds .reveal-ready,
+ * so content still shows if JavaScript fails to load. Stagger with --reveal-delay.
+ */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-enter {
+    animation: none;
+  }
+
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Faint dot grid behind the home hero, fading out toward the bottom */
 .hero-grid::before {
   content: "";

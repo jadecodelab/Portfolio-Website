@@ -66,6 +66,32 @@ export const orderedDevlogPosts = [
   },
 ] as const satisfies readonly OrderedDevlogPost[];
 
+/** Series a post belongs to, used for the filter chips on /devlog. Order here is the chip order. */
+export const devlogSeries = [
+  "MCS CRM",
+  "The Odin Project",
+  "Jade Journal",
+  "Other",
+] as const;
+
+export type DevlogSeries = (typeof devlogSeries)[number];
+
+export function getDevlogSeries(title: string, tags: string[]): DevlogSeries {
+  if (tags.includes("Kendo UI") || tags.includes("AngularJS")) return "MCS CRM";
+  if (tags.includes("The Odin Project")) return "The Odin Project";
+  if (title.includes("Jade Journal") || tags.includes("Jade Journal")) {
+    return "Jade Journal";
+  }
+  return "Other";
+}
+
+/** First image in a post body (Markdown or JSX <img>), used as its list thumbnail. */
+export function getFirstImage(body: string): string | undefined {
+  const match =
+    body.match(/<img[\s\S]*?src="([^"]+)"/) ?? body.match(/!\[[^\]]*\]\(([^)\s]+)/);
+  return match?.[1];
+}
+
 export function getDevlogPostNavigation(slug: string) {
   const currentIndex = orderedDevlogPosts.findIndex(
     (post) => post.slug === slug,

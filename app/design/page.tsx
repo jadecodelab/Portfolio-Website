@@ -1,4 +1,5 @@
 import { designProjects } from "@/lib/design";
+import { revealDelay } from "@/lib/motion";
 
 export const metadata = {
   title: "Design | Ngoc Hui",
@@ -7,7 +8,7 @@ export const metadata = {
 export default function DesignPage() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8">
-      <div className="max-w-3xl">
+      <div className="motion-enter max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
           Design portfolio
         </p>
@@ -22,9 +23,11 @@ export default function DesignPage() {
       </div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2">
-        {designProjects.map((project) => (
+        {designProjects.map((project, index) => (
           <article
             key={project.title}
+            data-reveal
+            style={revealDelay((index % 2) * 100)}
             className="overflow-hidden rounded-lg border border-ink/10 transition hover:border-jade-soft"
           >
             <img

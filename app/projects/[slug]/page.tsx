@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllProjects, getCompiledProjectBySlug } from "@/lib/mdx";
+import { enterDelay } from "@/lib/motion";
 import { getProjectNavigation } from "@/lib/projects";
 
 export async function generateStaticParams() {
@@ -56,7 +57,7 @@ export default async function ProjectPage({
         ← Back to projects
       </Link>
 
-      <header className="mt-8 grid gap-10 lg:grid-cols-[1fr_300px] lg:gap-12">
+      <header className="motion-enter mt-8 grid gap-10 lg:grid-cols-[1fr_300px] lg:gap-12">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
             Case study{tags.length > 0 ? ` · ${tags.slice(0, 2).join(" · ")}` : ""}
@@ -133,7 +134,7 @@ export default async function ProjectPage({
       </header>
 
       {cover ? (
-        <div className="mt-12 rounded-2xl border border-ink/10 bg-[#e6ede9] p-4 sm:p-8">
+        <div style={enterDelay(150)} className="motion-enter mt-12 rounded-2xl border border-ink/10 bg-[#e6ede9] p-4 sm:p-8">
           {/* Natural size so portrait and landscape covers both frame correctly */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

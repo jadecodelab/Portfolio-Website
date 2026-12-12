@@ -3,7 +3,9 @@ import Link from "next/link";
 
 import { HeroVisual } from "@/components/HeroVisual";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ContactPanel } from "@/components/ContactPanel";
 import { designProjects } from "@/lib/design";
+import { enterDelay, revealDelay } from "@/lib/motion";
 import { getAllDevlogPosts, getAllProjects } from "@/lib/mdx";
 
 const stack = [
@@ -44,7 +46,7 @@ export default async function HomePage() {
       <section className="hero-grid relative overflow-hidden border-b border-ink/10 bg-cream">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-8 lg:pb-24 lg:pt-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-jade-deep/20 bg-white/70 px-3 py-1 text-xs font-semibold text-jade-deep">
+            <p className="motion-enter inline-flex items-center gap-2 rounded-full border border-jade-deep/20 bg-white/70 px-3 py-1 text-xs font-semibold text-jade-deep">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-jade-soft opacity-75 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-jade-deep" />
@@ -52,17 +54,17 @@ export default async function HomePage() {
               Open to internships &amp; junior roles
             </p>
 
-            <h1 className="mt-6 font-display text-4xl font-medium leading-[1.12] text-ink sm:text-5xl lg:text-[2.85rem]">
+            <h1 style={enterDelay(80)} className="motion-enter mt-6 font-display text-4xl font-medium leading-[1.12] text-ink sm:text-5xl lg:text-[2.85rem]">
               Computer Science student building{" "}
               <span className="whitespace-nowrap text-jade-deep">full-stack apps</span> — with a
               design background that shapes how I build.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-charcoal">
+            <p style={enterDelay(160)} className="motion-enter mt-6 max-w-xl text-lg leading-8 text-charcoal">
               I'm Jade — currently studying CS at Cal State East Bay, sharing
               what I build and learn as I go.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div style={enterDelay(240)} className="motion-enter mt-8 flex flex-wrap gap-3">
               <Link
                 href="/projects"
                 className="rounded-md bg-jade-deep px-5 py-3 text-sm font-semibold text-cream transition hover:bg-ink"
@@ -77,7 +79,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <dl className="mt-10 grid max-w-md grid-cols-3 divide-x divide-ink/10 border-t border-ink/10 pt-6">
+            <dl style={enterDelay(320)} className="motion-enter mt-10 grid max-w-md grid-cols-3 divide-x divide-ink/10 border-t border-ink/10 pt-6">
               {stats.map((stat) => (
                 <div key={stat.label} className="px-4 first:pl-0">
                   <dt className="sr-only">{stat.label}</dt>
@@ -92,7 +94,9 @@ export default async function HomePage() {
             </dl>
           </div>
 
-          <HeroVisual />
+          <div style={enterDelay(200)} className="motion-enter">
+            <HeroVisual />
+          </div>
         </div>
 
         <div className="border-t border-ink/10 bg-white/40">
@@ -115,7 +119,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div data-reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
               Featured projects
@@ -132,16 +136,17 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {featuredProjects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              slug={project.slug}
-              title={project.frontmatter.title}
-              summary={project.frontmatter.summary}
-              stack={project.frontmatter.stack}
-              cover={project.frontmatter.cover}
-              eyebrow={project.frontmatter.tags[0]}
-            />
+          {featuredProjects.map((project, index) => (
+            <div key={project.slug} data-reveal style={revealDelay((index % 2) * 100)}>
+              <ProjectCard
+                slug={project.slug}
+                title={project.frontmatter.title}
+                summary={project.frontmatter.summary}
+                stack={project.frontmatter.stack}
+                cover={project.frontmatter.cover}
+                eyebrow={project.frontmatter.tags[0]}
+              />
+            </div>
           ))}
         </div>
       </section>
@@ -149,7 +154,7 @@ export default async function HomePage() {
       {/* Recent devlog */}
       <section className="border-y border-ink/10 bg-white/40">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-8">
-          <div>
+          <div data-reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
               Devlog
             </p>
@@ -168,8 +173,8 @@ export default async function HomePage() {
           </div>
 
           <ol className="relative space-y-2 border-l border-jade-soft/40 pl-6 sm:pl-8">
-            {recentPosts.map((post) => (
-              <li key={post.slug} className="relative">
+            {recentPosts.map((post, index) => (
+              <li key={post.slug} data-reveal style={revealDelay(index * 90)} className="relative">
                 <span
                   aria-hidden="true"
                   className="absolute -left-[29px] top-6 h-2.5 w-2.5 rounded-full border-2 border-cream bg-jade-deep ring-1 ring-jade-soft/60 sm:-left-[37px]"
@@ -201,7 +206,7 @@ export default async function HomePage() {
 
       {/* Design work */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div data-reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
               Design
@@ -223,9 +228,11 @@ export default async function HomePage() {
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {designProjects.map((project) => (
+          {designProjects.map((project, index) => (
             <a
               key={project.title}
+              data-reveal
+              style={revealDelay(index * 80)}
               href={project.href}
               target="_blank"
               rel="noreferrer"
@@ -250,47 +257,8 @@ export default async function HomePage() {
 
       {/* Contact */}
       <section className="mx-auto max-w-6xl px-5 pb-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl bg-jade-deep px-6 py-12 text-cream sm:px-12 sm:py-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-jade-soft/25 blur-3xl"
-          />
-          <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-            <div>
-              <h2 className="font-display text-3xl font-medium sm:text-4xl">
-                Let's build something together.
-              </h2>
-              <p className="mt-4 max-w-xl text-base leading-7 text-cream/80">
-                I'm looking for internships, junior roles, and collaborative
-                projects. If something here resonates, I'd love to hear from
-                you.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <a
-                href="mailto:nhui2@horizon.csueastbay.edu"
-                className="rounded-md bg-cream px-5 py-3 text-sm font-semibold text-jade-deep transition hover:bg-white"
-              >
-                Email me
-              </a>
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-md border border-cream/40 px-5 py-3 text-sm font-semibold text-cream transition hover:bg-cream/10"
-              >
-                View resume
-              </a>
-              <a
-                href="https://www.linkedin.com/in/ngoc-hui"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-md border border-cream/40 px-5 py-3 text-sm font-semibold text-cream transition hover:bg-cream/10"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
+        <div data-reveal>
+          <ContactPanel />
         </div>
       </section>
     </div>
