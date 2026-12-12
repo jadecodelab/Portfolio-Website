@@ -4,6 +4,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { deskObjects, deskPlant, deskScene, type DeskBox } from "@/lib/playground";
+import {
+  deskWeatherConditions,
+  type DeskWeather,
+  type DeskWeatherCondition,
+} from "@/lib/weather";
 
 export type PlaygroundApp = {
   slug: string;
@@ -30,8 +35,32 @@ function placeOnScene({ x, y, w, h }: DeskBox) {
  * layers; the clickable areas are real buttons laid over it. A picked app
  * grows out of the laptop screen to fill the whole browser window.
  */
-export function Playground({ apps, sceneSvg }: { apps: PlaygroundApp[]; sceneSvg: string }) {
+export function Playground({
+  apps,
+  sceneSvg,
+  weather,
+}: {
+  apps: PlaygroundApp[];
+  sceneSvg: string;
+  /** Real weather outside the window, or null if it couldn't be fetched */
+  weather: DeskWeather | null;
+}) {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
+
+  // The window follows the real weather. Add ?weather=rain&time=night (or
+  // clear, partly, cloudy, snow, storm / day) to the URL to preview any look.
+  const [preview, setPreview] = useState<SkyState | null>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const condition = params.get("weather");
+    const time = params.get("time");
+    if (!condition && !time) return;
+    setPreview({
+      condition: isCondition(condition) ? condition : (weather?.condition ?? "partly"),
+      isDay: time ? time !== "night" : (weather?.isDay ?? true),
+    });
+  }, [weather]);
+  const sky: SkyState = preview ?? weather ?? { condition: "partly", isDay: true };
   const active = apps.find((app) => app.slug === openSlug);
   const [hovered, setHovered] = useState<string | null>(null);
   const [plantPops, setPlantPops] = useState(0);
@@ -133,6 +162,8 @@ export function Playground({ apps, sceneSvg }: { apps: PlaygroundApp[]; sceneSvg
           data-plant-pop={plantPops > 0 ? (plantPops % 2 ? "a" : "b") : undefined}
           data-plant-grown={plantPops > 0 ? "" : undefined}
           data-settled={settled ? "" : undefined}
+          data-weather={sky.condition}
+          data-time={sky.isDay ? "day" : "night"}
         >
           <div
             className="[&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
@@ -165,6 +196,18 @@ export function Playground({ apps, sceneSvg }: { apps: PlaygroundApp[]; sceneSvg
           />
         </div>
       </div>
+
+      {preview ? (
+        <p className="mt-3 text-right text-sm text-charcoal">
+          Previewing {preview.condition} weather at {preview.isDay ? "day" : "night"}
+        </p>
+      ) : weather ? (
+        <p className="mt-3 text-right text-sm text-charcoal">
+          <span aria-hidden="true">{weatherIcon(weather)} </span>
+          Outside my window in Hayward, CA right now: {weather.temperatureF}°F and{" "}
+          {weather.description}.
+        </p>
+      ) : null}
 
       {/* The same apps as a plain list: clearer on small screens and for keyboard users */}
       <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -235,6 +278,24 @@ export function Playground({ apps, sceneSvg }: { apps: PlaygroundApp[]; sceneSvg
         : null}
     </div>
   );
+}
+
+type SkyState = { condition: DeskWeatherCondition; isDay: boolean };
+
+function isCondition(value: string | null): value is DeskWeatherCondition {
+  return (deskWeatherConditions as readonly string[]).includes(value ?? "");
+}
+
+function weatherIcon({ condition, isDay }: SkyState) {
+  const icons: Record<DeskWeatherCondition, string> = {
+    clear: isDay ? "☀️" : "🌙",
+    partly: isDay ? "⛅" : "☁️",
+    cloudy: "☁️",
+    rain: "🌧️",
+    snow: "❄️",
+    storm: "⛈️",
+  };
+  return icons[condition];
 }
 
 /** How long the clicked object hops before the laptop screen starts to open, in ms. */

@@ -4,6 +4,7 @@ import path from "node:path";
 import { Playground, type PlaygroundApp } from "@/components/Playground";
 import { getAllDevlogPosts } from "@/lib/mdx";
 import { enterDelay } from "@/lib/motion";
+import { getDeskWeather } from "@/lib/weather";
 
 import "./desk.css";
 
@@ -14,9 +15,10 @@ export const metadata = {
 };
 
 export default async function PlaygroundPage() {
-  const [posts, sceneSvg] = await Promise.all([
+  const [posts, sceneSvg, weather] = await Promise.all([
     getAllDevlogPosts(),
     fs.readFile(path.join(process.cwd(), "content", "playground", "desk.svg"), "utf8"),
+    getDeskWeather(),
   ]);
 
   // Posts with a live demo, oldest first, so the list reads as a progression
@@ -47,7 +49,7 @@ export default async function PlaygroundPage() {
       </div>
 
       <div style={enterDelay(120)} className="motion-enter mt-10">
-        <Playground apps={apps} sceneSvg={sceneSvg} />
+        <Playground apps={apps} sceneSvg={sceneSvg} weather={weather} />
       </div>
     </section>
   );

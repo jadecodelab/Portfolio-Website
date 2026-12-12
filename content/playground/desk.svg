@@ -6,18 +6,51 @@
   </g>
 
   <g id="window">
+    <defs>
+      <clipPath id="window-glass">
+        <rect x="868" y="48" width="244" height="174" rx="10"/>
+      </clipPath>
+    </defs>
     <rect id="window/sky" x="868" y="48" width="244" height="174" rx="10" fill="#BFE3EF"/>
+    <g id="window/stars" fill="#FFF1C1">
+      <path d="M896 66l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+      <path d="M950 58l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+      <path d="M1012 72l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z"/>
+      <path d="M924 104l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z"/>
+      <path d="M1100 146l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/>
+      <path d="M1040 150l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z"/>
+      <path d="M886 196l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z"/>
+    </g>
+    <g id="window/moon">
+      <circle cx="1060" cy="98" r="22" fill="#FFF1C1" stroke="#1F2D28" stroke-width="3"/>
+      <circle cx="1052" cy="92" r="4.5" fill="#F2DFA0"/>
+      <circle cx="1068" cy="106" r="3.5" fill="#F2DFA0"/>
+      <circle cx="1066" cy="88" r="2" fill="#F2DFA0"/>
+    </g>
     <g id="window/sun">
       <circle cx="1060" cy="98" r="24" fill="#FFD166" stroke="#1F2D28" stroke-width="3"/>
       <g id="window/sun-rays" stroke="#F0A64A" stroke-width="3">
         <path d="M1060 62v-8M1060 142v-8M1024 98h-8M1104 98h-8M1035 73l-6-6M1091 129l-6-6M1085 73l6-6M1029 129l6-6"/>
       </g>
     </g>
+    <g id="window/weather" clip-path="url(#window-glass)">
+      <rect id="window/flash" x="868" y="48" width="244" height="174" fill="#FFFDE8"/>
+      <g id="window/rain" stroke="#5B9BD5" stroke-width="3">
+        <path id="window/rain-a" d="M892 64l-4 11M936 90l-4 11M980 58l-4 11M1024 86l-4 11M1068 62l-4 11M1104 92l-4 11M912 126l-4 11M956 154l-4 11M1000 124l-4 11M1044 152l-4 11M1088 128l-4 11M932 186l-4 11M1018 182l-4 11M1072 188l-4 11"/>
+        <path id="window/rain-b" d="M914 78l-4 11M958 104l-4 11M1002 72l-4 11M1046 100l-4 11M1090 76l-4 11M890 142l-4 11M934 170l-4 11M978 140l-4 11M1022 168l-4 11M1066 144l-4 11M1106 166l-4 11M954 200l-4 11M1040 198l-4 11"/>
+      </g>
+      <g id="window/snow" fill="#FFFFFF" stroke="#1F2D28" stroke-width="1.5">
+        <g id="window/snow-a">
+          <circle cx="892" cy="64" r="3.5"/><circle cx="944" cy="92" r="3"/><circle cx="990" cy="60" r="3.5"/><circle cx="1036" cy="88" r="3"/><circle cx="1082" cy="66" r="3.5"/><circle cx="910" cy="130" r="3"/><circle cx="964" cy="156" r="3.5"/><circle cx="1012" cy="126" r="3"/><circle cx="1060" cy="154" r="3.5"/><circle cx="1100" cy="128" r="3"/><circle cx="936" cy="192" r="3"/><circle cx="1030" cy="188" r="3.5"/>
+        </g>
+        <g id="window/snow-b">
+          <circle cx="918" cy="80" r="3"/><circle cx="966" cy="108" r="3.5"/><circle cx="1012" cy="76" r="3"/><circle cx="1058" cy="104" r="3.5"/><circle cx="1102" cy="82" r="3"/><circle cx="888" cy="146" r="3.5"/><circle cx="938" cy="172" r="3"/><circle cx="986" cy="142" r="3.5"/><circle cx="1034" cy="170" r="3"/><circle cx="1080" cy="146" r="3.5"/><circle cx="962" cy="204" r="3.5"/><circle cx="1056" cy="202" r="3"/>
+        </g>
+      </g>
+    </g>
     <path id="window/cloud-1" d="M900 150c0-14 12-24 26-22 4-12 16-20 30-18 14 2 24 12 25 25 12 1 21 10 21 21 0 12-10 20-22 20h-60c-11 0-20-8-20-18 0-4 0-6 0-8z" fill="#FFFFFF" stroke="#1F2D28" stroke-width="3"/>
     <path id="window/cloud-2" d="M1012 188c0-9 8-16 17-15 3-8 11-13 20-12 9 1 16 8 16 17 8 1 14 7 14 14 0 8-7 13-15 13h-38c-8 0-14-6-14-12z" fill="#FFFFFF" stroke="#1F2D28" stroke-width="3"/>
-    <g id="window/rain" stroke="#5B9BD5" stroke-width="3" opacity="0">
-      <path d="M915 180l-4 10M945 185l-4 10M975 180l-4 10M1030 200l-4 10M1060 195l-4 10"/>
-    </g>
+    <path id="window/lightning" d="M962 172l-14 22h11l-8 20 22-28h-11l9-14z" fill="#FFD166" stroke="#1F2D28" stroke-width="2.5"/>
     <g id="window/frame" stroke="#1F2D28" stroke-width="4">
       <rect x="868" y="48" width="244" height="174" rx="10" fill="none"/>
       <path d="M990 48v174M868 135h244" stroke="#1B4D3E" stroke-width="6"/>
