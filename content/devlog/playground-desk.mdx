@@ -1,0 +1,65 @@
+---
+title: "Building the Playground Desk"
+date: "2026-12-12"
+summary: "Worked with Claude to turn my small Odin Project apps into an illustrated, animated desk you can play with."
+tags:
+  - "Next.js"
+  - "React"
+  - "SVG"
+  - "CSS Animation"
+  - "Figma"
+  - "Claude"
+links:
+  - label: "Live demo"
+    href: "/playground"
+---
+
+<figure>
+  <video
+    src="/devlog/playground/demo.mp4"
+    poster="/devlog/playground/poster.jpg"
+    controls
+    muted
+    playsInline
+    preload="metadata"
+    className="w-full rounded-md border border-ink/10"
+  />
+  <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
+    A walk around the desk: playing each app as it grows out of the laptop,
+    watering the plant, and following "How I built it" back to a devlog post
+  </figcaption>
+</figure>
+
+## Why a desk
+
+I've built a handful of small apps while going through The Odin Project: Etch-a-Sketch, a calculator, Tic Tac Toe, RandGIF, a weather app. They were all live, but they were buried inside devlog posts, and nobody was finding them. I wanted one page where people could just play with them, and I wanted it to feel cute, friendly, and animated.
+
+So the Playground became a desk. Every object on it opens one of the apps: the sketchbook is Etch-a-Sketch, the calculator is my calculator, the sticky note on the wall is Tic Tac Toe, the little TV is RandGIF, and the window is the Weather App.
+
+## How I made it: with Claude
+
+I made this page together with Claude. Claude drew the desk scene in Figma, turned it into the page, and wrote the motion and app-opening code.
+
+My part was directing it. I described the idea and the feel I wanted, then reviewed each piece and made the calls along the way: a laptop showing code instead of a monitor, the Tic Tac Toe sticky note on the wall instead of on the screen, apps opening to the full browser window instead of a small pop-up, and the weather showing my own area instead of the visitor's. We worked in small steps (art, then a clickable scene, then motion, then opening apps, then weather) so I could check each one before moving on.
+
+The Odin Project apps on the desk are the ones I wrote myself to learn the fundamentals. This page was about learning how to direct an AI tool well and judge what it gives back.
+
+## How the desk works
+
+The scene is an SVG placed inline on the page, not as an image, with every layer named (`sketchbook`, `calculator`, `screen`, `plant`...). That lets CSS reach into the drawing and move individual pieces. The clickable areas are real buttons laid on top, so it works with a keyboard too, and there's a plain "Or pick one" list underneath for small screens.
+
+All of the motion is CSS. Hover an object and it lifts off the desk with a springy tilt while its shadow shrinks. The doodles draw themselves in once when the page loads. The plant has a "Water me" button that just makes it bounce and grow, because a desk should have one thing that's there for no reason.
+
+## Opening apps out of the laptop
+
+This is my favorite part. Click an object and it hops, the laptop screen lights up, and the app grows out of the laptop screen until it fills the whole browser window. Closing it shrinks it back into the screen.
+
+It's a `clip-path` animation: the page measures where the laptop screen is, starts the full-screen window clipped to exactly that rectangle, then animates the clip out to the edges. It looks like the app is coming out of the laptop without actually resizing anything. Escape or "Back to desk" closes it, and focus goes back to the object you clicked.
+
+## A real window
+
+The window shows the actual weather in Hayward using the Open-Meteo API. Sun, clouds, rain, and night all change the sky, and the current temperature is on a little note taped to the glass. It's a small detail, but it makes the desk feel like it's somewhere real.
+
+## What I'd do next
+
+The desk isn't finished, and it isn't meant to be. As I build new apps, I'll keep adding them to the Playground as new objects on the desk.

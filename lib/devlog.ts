@@ -5,6 +5,10 @@ export type OrderedDevlogPost = {
 
 export const orderedDevlogPosts = [
   {
+    slug: "playground-desk",
+    title: "Building the Playground Desk",
+  },
+  {
     slug: "mcs-task-list",
     title: "Task List UX/UI Improvements",
   },
@@ -85,10 +89,12 @@ export function getDevlogSeries(title: string, tags: string[]): DevlogSeries {
   return "Other";
 }
 
-/** First image in a post body (Markdown or JSX <img>), used as its list thumbnail. */
+/** First image in a post body (JSX <img>, a <video>'s poster, or Markdown), used as its list thumbnail. */
 export function getFirstImage(body: string): string | undefined {
   const match =
-    body.match(/<img[\s\S]*?src="([^"]+)"/) ?? body.match(/!\[[^\]]*\]\(([^)\s]+)/);
+    body.match(/<img[\s\S]*?src="([^"]+)"/) ??
+    body.match(/<video[\s\S]*?poster="([^"]+)"/) ??
+    body.match(/!\[[^\]]*\]\(([^)\s]+)/);
   return match?.[1];
 }
 
