@@ -15,15 +15,15 @@ export default async function ProjectsPage() {
           Dev portfolio
         </p>
         <h1 className="mt-2 font-display text-4xl font-medium text-ink">
-          Dev and AI projects
+          Projects
         </h1>
         <p className="mt-5 text-lg leading-8 text-charcoal">
-          Full-stack applications, AI-powered tools, automation experiments, and
-          systems built through coursework and self-directed practice.
+          Real-world frontend work, full-stack apps, database design, and
+          product design, from requirements and prototypes to shipped code.
         </p>
       </div>
-      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {projects.map((project, index) => (
           <ProjectCard
             key={project.slug}
             slug={project.slug}
@@ -32,6 +32,8 @@ export default async function ProjectsPage() {
             tags={project.frontmatter.tags}
             stack={project.frontmatter.stack}
             links={project.frontmatter.links}
+            cover={project.frontmatter.cover}
+            priority={index < 2}
           />
         ))}
       </div>

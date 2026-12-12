@@ -1,11 +1,13 @@
 import Link from "next/link";
 
+import { ProjectCard } from "@/components/ProjectCard";
 import { getAllProjects } from "@/lib/mdx";
 
 export default async function HomePage() {
+  // Order comes from lib/projects.ts
   const featuredProjects = (await getAllProjects())
     .filter((project) => project.frontmatter.featured)
-    .slice(0, 3);
+    .slice(0, 4);
 
   return (
     <div>
@@ -70,7 +72,7 @@ export default async function HomePage() {
               Featured projects
             </p>
             <h2 className="mt-2 font-display text-3xl font-medium text-ink">
-              Full-stack and AI builds
+              Selected work
             </h2>
           </div>
           <Link
@@ -80,29 +82,17 @@ export default async function HomePage() {
             View all projects
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {featuredProjects.map((project) => (
-            <article
+            <ProjectCard
               key={project.slug}
-              className="rounded-lg border border-ink/10 p-5 transition hover:border-jade-soft"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-soft">
-                {project.frontmatter.stack[0] ?? "Project"}
-              </p>
-              <Link
-                href={`/projects/${project.slug}`}
-                className="group mt-2 inline-block"
-              >
-                <h3 className="font-display text-lg font-medium text-ink transition group-hover:text-jade-deep">
-                  {project.frontmatter.title}
-                </h3>
-              </Link>
-              {project.frontmatter.summary ? (
-                <p className="mt-3 text-sm leading-6 text-charcoal">
-                  {project.frontmatter.summary}
-                </p>
-              ) : null}
-            </article>
+              slug={project.slug}
+              title={project.frontmatter.title}
+              summary={project.frontmatter.summary}
+              stack={project.frontmatter.stack}
+              cover={project.frontmatter.cover}
+              eyebrow={project.frontmatter.tags[0]}
+            />
           ))}
         </div>
       </section>

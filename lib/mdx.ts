@@ -3,6 +3,7 @@ import path from "node:path";
 import type { ReactElement } from "react";
 import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
+import { orderedProjects } from "./projects";
 
 export type ContentCollection = "projects" | "devlog";
 
@@ -19,6 +20,8 @@ export type MdxFrontmatter = {
   stack: string[];
   links: ContentLink[];
   featured?: boolean;
+  /** Path under /public for the card image, e.g. "/projects/foo/cover.png" */
+  cover?: string;
 };
 
 export type MdxSource = {
@@ -80,7 +83,7 @@ function normalizeFrontmatter(data: Record<string, unknown>): MdxFrontmatter {
     stack: normalizeStringArray(data.stack),
     links: normalizeLinks(data.links),
     featured: typeof data.featured === "boolean" ? data.featured : undefined,
-  };
+    cover: typeof data.cover === "string" ? data.cover : undefined,  };
 }
 
 async function readMdxSource(collection: ContentCollection, slug: string) {
@@ -147,8 +150,15 @@ export async function getCompiledMdxBySlug(
   };
 }
 
-export function getAllProjects() {
-  return getAllMdx("projects");
+/** Projects in the order set in lib/projects.ts; any not listed there go last, newest first. */
+export async function getAllProjects() {
+  const projects = await getAllMdx("projects");
+  const rank = (slug: string) => {
+    const index = orderedProjects.findIndex((project) => project.slug === slug);
+    return index === -1 ? Number.MAX_SAFE_INTEGER : index;
+  };
+
+  return projects.sort((a, b) => rank(a.slug) - rank(b.slug));
 }
 
 export function getProjectBySlug(slug: string) {

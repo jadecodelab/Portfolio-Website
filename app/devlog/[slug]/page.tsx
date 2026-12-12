@@ -91,7 +91,7 @@ export default async function DevlogPostPage({
         </div>
       ) : null}
 
-      <div className="mt-10 space-y-6 border-t border-ink/10 pt-10 text-base leading-7 text-charcoal [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-ink [&_p]:leading-7 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
+      <div className="content-prose mt-10 border-t border-ink/10 pt-10">
         {post.content}
       </div>
 
