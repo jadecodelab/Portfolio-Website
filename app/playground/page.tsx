@@ -5,6 +5,8 @@ import { Playground, type PlaygroundApp } from "@/components/Playground";
 import { getAllDevlogPosts } from "@/lib/mdx";
 import { enterDelay } from "@/lib/motion";
 
+import "./desk.css";
+
 export const metadata = {
   title: "Playground | Ngoc Hui",
   description:

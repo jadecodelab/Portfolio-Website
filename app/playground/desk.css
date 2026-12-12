@@ -1,0 +1,394 @@
+/*
+ * Motion for the Playground desk (content/playground/desk.svg).
+ * Layers are matched by the names they have in the Figma file; names with a
+ * slash need the [id="..."] form. The wrapper (.desk) carries the state:
+ *   data-hover="calculator"      the object under the pointer or focus
+ *   data-plant-pop="a" | "b"     flips on every plant click to replay its bounce
+ *   data-plant-grown             set after the first plant click
+ *   data-settled                 set once the page-load draw-in has finished
+ */
+
+.desk svg * {
+  transform-box: fill-box;
+}
+
+/* Rotations written into the SVG itself use scene coordinates; keep them that way */
+.desk svg [transform] {
+  transform-box: view-box;
+}
+
+/* ---------- Hover: objects lift off the desk ---------- */
+
+.desk :is(#sketchbook, #calculator, #tv, #plant) {
+  transform-origin: 50% 100%;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.desk[data-hover="sketchbook"] #sketchbook {
+  transform: translateY(-8px) rotate(-2deg);
+}
+.desk[data-hover="calculator"] #calculator {
+  transform: translateY(-10px) rotate(3deg);
+}
+.desk[data-hover="tv"] #tv {
+  transform: translateY(-8px) rotate(-2deg);
+}
+.desk[data-hover="plant"] #plant {
+  transform: translateY(-6px);
+}
+
+/* Shadows shrink as their object lifts */
+.desk [id^="shadow/"] {
+  transform-origin: 50% 50%;
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.45s ease;
+}
+.desk[data-hover="sketchbook"] [id="shadow/sketchbook"],
+.desk[data-hover="calculator"] [id="shadow/calculator"],
+.desk[data-hover="tv"] [id="shadow/tv"],
+.desk[data-hover="plant"] [id="shadow/plant"] {
+  transform: scaleX(0.8);
+  opacity: 0.55;
+}
+
+/* ---------- Sticky note: sways on its tape, swings out on hover ---------- */
+
+.desk #sticky-note {
+  transform-origin: 50% 0%;
+  animation: desk-sway 5s ease-in-out infinite alternate;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.desk[data-hover="sticky-note"] #sticky-note {
+  animation: none;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+@keyframes desk-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+/* ---------- Doodles and tic-tac-toe marks draw themselves in ---------- */
+
+.desk :is([id^="sketchbook/doodle-"], [id^="sticky-note/mark-"]) {
+  stroke-dasharray: 1 1;
+  animation: desk-draw 0.8s ease-in-out both;
+}
+
+/* On page load */
+.desk [id="sketchbook/doodle-star"] { animation-delay: 0.5s; }
+.desk [id="sketchbook/doodle-heart"] { animation-delay: 0.9s; }
+.desk [id="sketchbook/doodle-squiggle"] { animation-delay: 1.3s; }
+.desk [id="sticky-note/mark-x-1"] { animation-delay: 0.8s; }
+.desk [id="sticky-note/mark-o-1"] { animation-delay: 1.1s; }
+.desk [id="sticky-note/mark-x-2"] { animation-delay: 1.4s; }
+.desk [id="sticky-note/mark-o-2"] { animation-delay: 1.7s; }
+
+/* Once drawn they stay put, so leaving an object never replays the page-load draw */
+.desk[data-settled] :is([id^="sketchbook/doodle-"], [id^="sticky-note/mark-"]) {
+  animation: none;
+}
+
+/* On hover they redraw (a new animation name restarts them) */
+.desk[data-hover="sketchbook"] [id^="sketchbook/doodle-"],
+.desk[data-hover="sticky-note"] [id^="sticky-note/mark-"] {
+  animation: desk-redraw 0.6s ease-in-out both;
+}
+.desk[data-hover="sketchbook"] [id="sketchbook/doodle-star"] { animation-delay: 0s; }
+.desk[data-hover="sketchbook"] [id="sketchbook/doodle-heart"] { animation-delay: 0.3s; }
+.desk[data-hover="sketchbook"] [id="sketchbook/doodle-squiggle"] { animation-delay: 0.6s; }
+.desk[data-hover="sticky-note"] [id="sticky-note/mark-x-1"] { animation-delay: 0s; }
+.desk[data-hover="sticky-note"] [id="sticky-note/mark-o-1"] { animation-delay: 0.25s; }
+.desk[data-hover="sticky-note"] [id="sticky-note/mark-x-2"] { animation-delay: 0.5s; }
+.desk[data-hover="sticky-note"] [id="sticky-note/mark-o-2"] { animation-delay: 0.75s; }
+
+@keyframes desk-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes desk-redraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* The pencil scribbles while the doodles redraw */
+.desk [id="sketchbook/pencil"] {
+  transform-origin: 50% 50%;
+}
+.desk[data-hover="sketchbook"] [id="sketchbook/pencil"] {
+  animation: desk-scribble 0.35s ease-in-out 4;
+}
+
+@keyframes desk-scribble {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-4px, 2px) rotate(-4deg); }
+  75% { transform: translate(4px, -2px) rotate(3deg); }
+}
+
+/* ---------- Calculator: buttons tap out 7 × 2 = ---------- */
+
+.desk [id^="calculator/button-"] {
+  transform-origin: 50% 50%;
+}
+.desk[data-hover="calculator"] :is(
+  [id="calculator/button-7"],
+  [id="calculator/button-times"],
+  [id="calculator/button-2"],
+  [id="calculator/button-equals"]
+) {
+  animation: desk-press 1.6s ease-out infinite;
+}
+.desk[data-hover="calculator"] [id="calculator/button-times"] { animation-delay: 0.25s; }
+.desk[data-hover="calculator"] [id="calculator/button-2"] { animation-delay: 0.5s; }
+.desk[data-hover="calculator"] [id="calculator/button-equals"] { animation-delay: 0.8s; }
+
+@keyframes desk-press {
+  0%, 25%, 100% { transform: translateY(0) scale(1); }
+  10% { transform: translateY(2px) scale(0.88); }
+}
+
+/* ---------- TV: the "GIF" bobs, the screen flickers on hover ---------- */
+
+.desk [id="tv/gif-frame"] {
+  animation: desk-bob 1.2s ease-in-out infinite alternate;
+}
+.desk[data-hover="tv"] [id="tv/gif-frame"] {
+  animation:
+    desk-bob 0.4s ease-in-out infinite alternate,
+    desk-flicker 1.1s linear infinite;
+}
+
+/* Antennas pivot where they meet the TV, so line and tip move together */
+.desk :is([id="tv/antenna-left"], [id="tv/antenna-tip-left"]) {
+  transform-box: view-box;
+  transform-origin: 900px 312px;
+}
+.desk :is([id="tv/antenna-right"], [id="tv/antenna-tip-right"]) {
+  transform-box: view-box;
+  transform-origin: 920px 312px;
+}
+.desk[data-hover="tv"] :is([id="tv/antenna-left"], [id="tv/antenna-tip-left"]) {
+  animation: desk-wobble 0.6s ease-in-out infinite;
+}
+.desk[data-hover="tv"] :is([id="tv/antenna-right"], [id="tv/antenna-tip-right"]) {
+  animation: desk-wobble 0.6s ease-in-out infinite reverse;
+}
+
+@keyframes desk-bob {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(2px); }
+}
+@keyframes desk-flicker {
+  0%, 18%, 24%, 58%, 63%, 100% { opacity: 1; }
+  20% { opacity: 0.35; }
+  60% { opacity: 0.6; }
+}
+@keyframes desk-wobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(7deg); }
+}
+
+/* ---------- Window: clouds drift, the sun turns ---------- */
+
+.desk [id="window/cloud-1"] {
+  animation: desk-drift 9s ease-in-out infinite alternate;
+}
+.desk [id="window/cloud-2"] {
+  animation: desk-drift 7s ease-in-out -3s infinite alternate-reverse;
+}
+.desk [id="window/sun-rays"] {
+  transform-origin: 50% 50%;
+  animation: desk-spin 24s linear infinite;
+}
+.desk [id="window/sun"] {
+  transform-origin: 50% 50%;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.desk[data-hover="window"] [id="window/sun"] {
+  transform: scale(1.15);
+}
+
+@keyframes desk-drift {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(14px); }
+}
+@keyframes desk-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Plant: leaves sway; a click makes it bounce and grow ---------- */
+
+.desk :is([id="plant/leaf-1"], [id="plant/leaf-2"], [id="plant/leaf-3"]) {
+  transform-origin: 50% 100%;
+  animation: desk-leaf 3.2s ease-in-out infinite alternate;
+}
+.desk [id="plant/leaf-2"] { animation-duration: 3.8s; animation-delay: -1s; }
+.desk [id="plant/leaf-3"] { animation-duration: 2.9s; animation-delay: -0.5s; }
+
+.desk [id="plant/leaf-new"] {
+  transform-origin: 0% 100%;
+  transform: scale(0);
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s;
+}
+.desk[data-plant-grown] [id="plant/leaf-new"] {
+  transform: scale(1);
+}
+
+.desk [id="plant/heart"] {
+  transform-origin: 50% 50%;
+  opacity: 0;
+}
+.desk[data-plant-pop="a"] #plant { animation: desk-pop-a 0.6s ease-out; }
+.desk[data-plant-pop="b"] #plant { animation: desk-pop-b 0.6s ease-out; }
+.desk[data-plant-pop="a"] [id="plant/heart"] { animation: desk-heart-a 1.2s ease-out; }
+.desk[data-plant-pop="b"] [id="plant/heart"] { animation: desk-heart-b 1.2s ease-out; }
+
+@keyframes desk-leaf {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+/* Two copies of each so every click can replay the animation */
+@keyframes desk-pop-a {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.08, 0.9); }
+  60% { transform: scale(0.95, 1.06); }
+}
+@keyframes desk-pop-b {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.08, 0.9); }
+  60% { transform: scale(0.95, 1.06); }
+}
+@keyframes desk-heart-a {
+  0% { opacity: 0; transform: translateY(10px) scale(0.6); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.9); }
+}
+@keyframes desk-heart-b {
+  0% { opacity: 0; transform: translateY(10px) scale(0.6); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.9); }
+}
+
+/* ---------- Laptop: code types in line by line, then starts over ---------- */
+
+/* The cursor blinks at the end of the last line, and only once that line is typed */
+.desk [id="screen/cursor"] {
+  animation:
+    desk-blink 1s steps(1) infinite,
+    desk-cursor-shown 10s linear infinite;
+}
+
+@keyframes desk-blink {
+  50% { opacity: 0; }
+}
+@keyframes desk-cursor-shown {
+  0%, 63.4% { visibility: hidden; }
+  63.5%, 90% { visibility: visible; }
+  90.1%, 100% { visibility: hidden; }
+}
+
+.desk [id="screen/code-line-1"] {
+  animation: desk-type-1 10s linear infinite;
+}
+@keyframes desk-type-1 {
+  0%, 5.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  9.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-2"] {
+  animation: desk-type-2 10s linear infinite;
+}
+@keyframes desk-type-2 {
+  0%, 11.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  15.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-3"] {
+  animation: desk-type-3 10s linear infinite;
+}
+@keyframes desk-type-3 {
+  0%, 17.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  21.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-4"] {
+  animation: desk-type-4 10s linear infinite;
+}
+@keyframes desk-type-4 {
+  0%, 23.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  27.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-5"] {
+  animation: desk-type-5 10s linear infinite;
+}
+@keyframes desk-type-5 {
+  0%, 29.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  33.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-7"] {
+  animation: desk-type-7 10s linear infinite;
+}
+@keyframes desk-type-7 {
+  0%, 35.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  39.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-8"] {
+  animation: desk-type-8 10s linear infinite;
+}
+@keyframes desk-type-8 {
+  0%, 41.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  45.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-9"] {
+  animation: desk-type-9 10s linear infinite;
+}
+@keyframes desk-type-9 {
+  0%, 47.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  51.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-10"] {
+  animation: desk-type-10 10s linear infinite;
+}
+@keyframes desk-type-10 {
+  0%, 53.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  57.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+
+.desk [id="screen/code-line-11"] {
+  animation: desk-type-11 10s linear infinite;
+}
+@keyframes desk-type-11 {
+  0%, 59.0% { clip-path: inset(0 100% 0 0); opacity: 1; }
+  63.5%, 90% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 100% 0 0); opacity: 0; }
+}

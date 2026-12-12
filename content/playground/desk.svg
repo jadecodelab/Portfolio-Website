@@ -48,16 +48,18 @@
     <g id="sketchbook/grid" stroke="#A8D8E6" stroke-width="1.5">
       <path d="M72 300h172M72 328h172M72 356h172M72 384h172M72 412h172M100 272v174M128 272v174M156 272v174M184 272v174M212 272v174"/>
     </g>
-    <path id="sketchbook/doodle-star" d="M110 300l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" stroke="#F0466E" stroke-width="3.5"/>
-    <path id="sketchbook/doodle-heart" d="M196 334c-6-12-26-10-26 6 0 14 26 26 26 26s26-12 26-26c0-16-20-18-26-6z" stroke="#1B4D3E" stroke-width="3.5"/>
-    <path id="sketchbook/doodle-squiggle" d="M92 412c12-14 22 14 34 0s22 14 34 0 22 14 34 0 22 14 34 0" stroke="#F0A64A" stroke-width="3.5"/>
+    <path id="sketchbook/doodle-star" pathLength="1" d="M110 300l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" stroke="#F0466E" stroke-width="3.5"/>
+    <path id="sketchbook/doodle-heart" pathLength="1" d="M196 334c-6-12-26-10-26 6 0 14 26 26 26 26s26-12 26-26c0-16-20-18-26-6z" stroke="#1B4D3E" stroke-width="3.5"/>
+    <path id="sketchbook/doodle-squiggle" pathLength="1" d="M92 412c12-14 22 14 34 0s22 14 34 0 22 14 34 0 22 14 34 0" stroke="#F0A64A" stroke-width="3.5"/>
     <g id="sketchbook/spiral" fill="#F3EEE3" stroke="#1F2D28" stroke-width="2.5">
       <circle cx="90" cy="264" r="6"/><circle cx="118" cy="264" r="6"/><circle cx="146" cy="264" r="6"/><circle cx="174" cy="264" r="6"/><circle cx="202" cy="264" r="6"/><circle cx="230" cy="264" r="6"/>
     </g>
-    <g id="sketchbook/pencil" transform="rotate(-28 230 430)">
-      <rect x="196" y="424" width="70" height="12" rx="3" fill="#FFD166" stroke="#1F2D28" stroke-width="2.5"/>
-      <path d="M266 424l14 6-14 6z" fill="#F6E2D3" stroke="#1F2D28" stroke-width="2.5"/>
-      <rect x="188" y="424" width="10" height="12" rx="2" fill="#F0466E" stroke="#1F2D28" stroke-width="2.5"/>
+    <g id="sketchbook/pencil">
+      <g transform="rotate(-28 230 430)">
+        <rect x="196" y="424" width="70" height="12" rx="3" fill="#FFD166" stroke="#1F2D28" stroke-width="2.5"/>
+        <path d="M266 424l14 6-14 6z" fill="#F6E2D3" stroke="#1F2D28" stroke-width="2.5"/>
+        <rect x="188" y="424" width="10" height="12" rx="2" fill="#F0466E" stroke="#1F2D28" stroke-width="2.5"/>
+      </g>
     </g>
   </g>
 
@@ -132,10 +134,10 @@
     <path id="sticky-note/paper" d="M202.036 114.112L106.751 102.413C104.559 102.144 102.563 103.703 102.294 105.896L90.5944 201.18C90.3252 203.373 91.8844 205.369 94.0771 205.638L189.362 217.337C191.554 217.606 193.55 216.047 193.819 213.854L205.519 118.57C205.788 116.377 204.229 114.382 202.036 114.112Z" fill="#FFE58A" stroke="#1F2D28" stroke-width="3"/>
     <path id="sticky-note/tape" opacity="0.9" d="M172.486 100.409L138.739 96.2654C137.095 96.0635 135.598 97.233 135.396 98.8775L133.933 110.788C133.732 112.433 134.901 113.929 136.545 114.131L170.292 118.275C171.937 118.477 173.433 117.307 173.635 115.663L175.098 103.752C175.3 102.108 174.13 100.611 172.486 100.409Z" fill="#F7F5F0" stroke="#1F2D28" stroke-width="2"/>
     <path id="sticky-note/grid" d="M134.334 123.935L125.56 195.398M168.081 128.078L159.306 199.542M111.558 145.319L183.022 154.093M108.634 169.14L180.097 177.914" stroke="#1F2D28" stroke-width="3"/>
-    <path id="sticky-note/mark-x-1" d="M116.973 125.833L127.3 140.199M128.884 127.296L115.389 138.736" stroke="#F0466E" stroke-width="3.5"/>
-    <path id="sticky-note/mark-o-1" d="M153.768 162.591C153.297 166.429 149.804 169.157 145.967 168.686C142.13 168.215 139.401 164.722 139.872 160.885C140.344 157.048 143.836 154.319 147.673 154.79C151.51 155.262 154.239 158.754 153.768 162.591Z" stroke="#1B4D3E" stroke-width="3.5"/>
-    <path id="sticky-note/mark-x-2" d="M166.706 180.3L177.033 194.666M178.617 181.763L165.122 193.203" stroke="#F0466E" stroke-width="3.5"/>
-    <path id="sticky-note/mark-o-2" d="M182.621 140.946C182.15 144.783 178.657 147.512 174.82 147.041C170.983 146.57 168.254 143.077 168.725 139.24C169.196 135.403 172.689 132.674 176.526 133.145C180.363 133.617 183.092 137.109 182.621 140.946Z" stroke="#1B4D3E" stroke-width="3.5"/>
+    <path id="sticky-note/mark-x-1" pathLength="1" d="M116.973 125.833L127.3 140.199M128.884 127.296L115.389 138.736" stroke="#F0466E" stroke-width="3.5"/>
+    <path id="sticky-note/mark-o-1" pathLength="1" d="M153.768 162.591C153.297 166.429 149.804 169.157 145.967 168.686C142.13 168.215 139.401 164.722 139.872 160.885C140.344 157.048 143.836 154.319 147.673 154.79C151.51 155.262 154.239 158.754 153.768 162.591Z" stroke="#1B4D3E" stroke-width="3.5"/>
+    <path id="sticky-note/mark-x-2" pathLength="1" d="M166.706 180.3L177.033 194.666M178.617 181.763L165.122 193.203" stroke="#F0466E" stroke-width="3.5"/>
+    <path id="sticky-note/mark-o-2" pathLength="1" d="M182.621 140.946C182.15 144.783 178.657 147.512 174.82 147.041C170.983 146.57 168.254 143.077 168.725 139.24C169.196 135.403 172.689 132.674 176.526 133.145C180.363 133.617 183.092 137.109 182.621 140.946Z" stroke="#1B4D3E" stroke-width="3.5"/>
   </g>
 
   <g id="tv">
@@ -158,10 +160,12 @@
   </g>
 
   <g id="plant">
+    <path id="plant/leaf-new" d="M1082 380c20-2 40-14 46-34-20-4-40 10-46 34z" fill="#8CCFAE" stroke="#1F2D28" stroke-width="3"/>
     <path id="plant/leaf-1" d="M1078 380c-30-10-44-40-34-62 26 6 38 34 34 62z" fill="#6CC09C" stroke="#1F2D28" stroke-width="3"/>
     <path id="plant/leaf-2" d="M1080 380c26-14 34-44 22-64-24 10-32 38-22 64z" fill="#3D8E70" stroke="#1F2D28" stroke-width="3"/>
     <path id="plant/leaf-3" d="M1079 382c-4-30 4-56 0-80-14 22-12 54 0 80z" fill="#7FA396" stroke="#1F2D28" stroke-width="3"/>
     <path id="plant/pot" d="M1040 378h78l-10 76h-58z" fill="#F0A64A" stroke="#1F2D28" stroke-width="3"/>
     <rect id="plant/pot-rim" x="1034" y="372" width="90" height="16" rx="5" fill="#F7B867" stroke="#1F2D28" stroke-width="3"/>
+    <path id="plant/heart" d="M1079 292c-3-6-13-5-13 3 0 7 13 13 13 13s13-6 13-13c0-8-10-9-13-3z" fill="#F0466E" stroke="#1F2D28" stroke-width="2.5"/>
   </g>
 </svg>
