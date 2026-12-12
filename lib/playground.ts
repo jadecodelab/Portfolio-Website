@@ -18,6 +18,3 @@ export const deskObjects: Record<string, DeskBox & { label: "above" | "below" }>
 
 /** The plant opens no app; clicking it just makes it happy. */
 export const deskPlant: DeskBox = { x: 1030, y: 296, w: 100, h: 162 };
-
-/** The laptop screen, where apps will open from in a later step. */
-export const deskScreen: DeskBox = { x: 444, y: 164, w: 332, h: 208 };

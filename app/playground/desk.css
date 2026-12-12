@@ -392,3 +392,44 @@
   96% { clip-path: inset(0 0 0 0); opacity: 0; }
   100% { clip-path: inset(0 100% 0 0); opacity: 0; }
 }
+
+/* ---------- Opening an app: the object hops, the laptop screen lights up ---------- */
+/* data-launch="calculator" is set on click; the app window then grows out of the
+   laptop screen (see components/Playground.tsx). */
+
+.desk[data-launch="sketchbook"] #sketchbook,
+.desk[data-launch="calculator"] #calculator,
+.desk[data-launch="tv"] #tv {
+  animation: desk-hop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.desk[data-launch="sticky-note"] #sticky-note {
+  animation: desk-flap 0.5s ease-out;
+}
+.desk[data-launch="window"] [id="window/sun"] {
+  animation: desk-shine 0.5s ease-out;
+}
+.desk[data-launch] [id="screen"] {
+  animation: desk-glow 0.5s ease-out forwards;
+}
+
+@keyframes desk-hop {
+  0% { transform: translateY(-8px) rotate(-2deg); }
+  40% { transform: translateY(-28px) rotate(4deg) scale(1.05); }
+  75% { transform: translateY(2px) scale(1.03, 0.94); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes desk-flap {
+  0% { transform: rotate(-6deg) scale(1.06); }
+  35% { transform: rotate(10deg) scale(1.1); }
+  70% { transform: rotate(-4deg) scale(1.02); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+@keyframes desk-shine {
+  0% { transform: scale(1.15); }
+  45% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+@keyframes desk-glow {
+  0% { fill: #12261f; }
+  60%, 100% { fill: #2e6b57; }
+}
