@@ -1,0 +1,101 @@
+---
+title: "MCS CRM Platform"
+date: "2026-07-27"
+summary: "Frontend work on a production CRM with an AI chatbot layer: redesigning key sales-rep pages in a legacy AngularJS and Kendo UI codebase, and fixing the bugs I found along the way."
+tags:
+  - Frontend
+  - UX/UI
+  - Legacy code
+  - CRM
+stack:
+  - AngularJS
+  - Kendo UI
+  - Bootstrap 4
+  - JavaScript
+  - CSS
+  - .NET 6
+  - SQL Server
+  - MongoDB
+links: []
+featured: true
+---
+
+## Project details
+
+- **Role:** Frontend contributor
+- **Duration:** July 2026 - Present
+- **Context:** A CRM platform in active development, with an AI chatbot layer built on MCP tooling, a RAG knowledge base, and configurable chatbot skills
+- **Codebase:** Legacy AngularJS and Kendo UI on a .NET 6 backend, with a Vietnamese-language interface
+
+![Lead Detail page after the redesign, with a highlighted next-action card, consistent buttons, and a calmer color palette](/devlog/lead-detail/after.png)
+
+## Overview
+
+MCS is a CRM that sales reps use every day to track leads, appointments, and tasks. My job is to make its busiest pages easier to read and use, without rewriting them. The codebase is mature and built on AngularJS and Kendo UI, so every change has to fit the patterns, components, and conventions that are already there.
+
+Each task followed the same loop: use the page the way a sales rep would, find where it slows them down, redesign it within the existing system, then test the feature end to end. That testing turned up several real bugs hiding behind the UI.
+
+## Onboarding onto a legacy stack
+
+Before I could change anything, I had to get the full stack running locally: SQL Server, MongoDB, and the .NET app. That meant switching SQL Server to mixed-mode authentication, restoring the database from a backup (which failed until I moved it out of a OneDrive-synced folder), and learning that the project's roughly 90 migration scripts are run from an admin screen inside the app, not automatically. It was a crash course in reading an unfamiliar system before touching it.
+
+## Lead Detail page: visual hierarchy and empty states
+
+![Lead Detail page before the redesign, with six sidebar cards that all look the same and inconsistent buttons and colors](/devlog/lead-detail/before.png)
+
+_Before: six sidebar cards with equal weight, mismatched buttons, and a six-color action bar where the colors meant nothing._
+
+The Lead Detail page is where a sales rep decides what to do next, but nothing on it said what was most important. I gave the **next action** card an accent border and header so it leads the page. Its empty state used to show bare dashes in every field, so I replaced that with a short message and a button to create the next activity.
+
+I also brought the page in line with the project's own documented button conventions. Edit and delete buttons now look the same everywhere, the quick-action colors were calmed down, and a status tag no longer looks like a clickable button. Timeline edit and delete icons only appear on hover, so they stop competing with the content once real data fills the page.
+
+## Bugs found through feature testing
+
+Testing my own changes end to end exposed bugs that had been hiding in the existing code:
+
+- **Silent save failure.** Activities created from the new empty-state button saved, but never showed up in the card. The shared function it called was missing a fallback value that every other caller already passed, so the activity saved without being linked to its opportunity. I fixed it by matching the pattern used everywhere else in the file.
+- **Angular infinite-digest crash.** An `ng-if` was bound to a function that returned a new object on every check, so AngularJS never saw the value settle and crashed. The same kind of loop later froze the Task List's filter panel after its first use.
+- **Save that looked like cancel.** The Lead edit form dismissed its modal instead of closing it, so a successful save looked identical to hitting Cancel and nothing updated until a manual refresh.
+- **Search that returned nothing.** On the Task List, searching on several fields at once sent parameters the backend didn't recognize and silently returned zero results.
+- **Completed tasks that disappeared.** A hard-coded default filter hid completed tasks from every search, so finished work could never be found again.
+
+I also flagged a workflow problem: `appsettings.json`, which holds local database credentials, was tracked in git and caused a merge conflict on nearly every pull. I proposed moving to a gitignored config with an example template, and that change was agreed.
+
+## Scheduler: readability and overlapping appointments
+
+![Appointment scheduler before the changes, with cramped rows and hard-to-read event cards](/mcs-calendar/before.png)
+
+_Before: cramped rows, event cards without times, and a "today" column shaded like closed hours._
+
+![Appointment scheduler after the changes, with taller rows, event times, full-width cards, and overlapping events side by side](/mcs-calendar/after.png)
+
+_After: taller rows, centered hour labels, event times on every card, and overlapping appointments split side by side._
+
+The Kendo UI Scheduler felt cramped, so I increased the row height and re-centered the hour labels. The "today" column was shaded the same gray Kendo uses for non-working hours, which made today look closed. I moved the highlight to the date header instead. I also added start and end times to event cards, which previously showed only a title.
+
+Two layout problems needed real fixes rather than CSS tweaks:
+
+- **Cards narrower than their column.** Kendo calculates event widths once, but the taller rows added a scrollbar that narrowed the columns afterward. I measured each day column's actual on-screen width and aligned events to it instead of trusting Kendo's stale numbers.
+- **Overlapping appointments stacked on top of each other.** This Kendo version never splits concurrent events side by side. I added a layout pass similar to Google Calendar's: each event takes the earliest free track, and the column width is shared evenly across the tracks needed for that time slot.
+
+## Task List: 13 columns down to 7
+
+![Task List grid before the redesign, with 13 columns that scroll horizontally](/devlog/task-list/before/listview.png)
+
+_Before: 13 columns with horizontal scrolling. Dates, deadline, and overdue status were split apart, and Edit and Delete each had their own column._
+
+![Task List grid after the redesign, condensed to 7 columns with a combined deadline, subtitles, status pills, and one Actions column](/devlog/task-list/after/listview.png)
+
+_After: 7 columns that fit on screen, with a color-coded deadline, project context under each title, status pills, and one Actions column._
+
+The Task List had the same data spread across 13 columns, so it scrolled sideways and was hard to scan. Without removing any features, I merged the start date, deadline, and overdue badge into one **Deadline** column with a color-coded "3 days left" or "Overdue by 2 days" line. I moved the project and description under the task title as a subtitle, turned status into a colored pill using the system's shared color catalog, and combined Edit and Delete into one Actions column. The hidden columns can still be turned back on through the existing Customize Columns feature.
+
+I also rebuilt the filter panel with quick-view tabs (All, Mine, Overdue, Due soon), matching a pattern already used on the Customers page, plus active-filter chips that can be removed one at a time or cleared together. The layout went through several rounds of feedback.
+
+## What I learned
+
+Working in a legacy codebase taught me to read before I write. The best fixes usually matched a pattern the code already used, whether that was a button convention, a color catalog, or a function signature, rather than adding something new.
+
+It also showed me that UI work and debugging aren't separate jobs. Almost every bug I found came from testing my own design changes the way a real user would, clicking the new button, creating the record, and checking that it actually showed up.
+
+The full story of each task is in my devlog: [Onboarding onto MCS](/devlog/onboarding-onto-mcs), [Calendar UI/UX Improvements](/devlog/mcs-calendar-improvements), [Lead Detail Page UI/UX Improvements](/devlog/mcs-lead-detail), and [Task List UX/UI Improvements](/devlog/mcs-task-list).

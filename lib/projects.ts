@@ -13,6 +13,10 @@ export const orderedProjects = [
     title: "The Grooming Book: Pet Grooming CRM",
   },
   {
+    slug: "mcs-crm-platform",
+    title: "MCS CRM Platform",
+  },
+  {
     slug: "personalized-birthday-card",
     title: "Personalized Birthday Card",
   },
