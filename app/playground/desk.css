@@ -194,6 +194,21 @@
   75% { transform: rotate(7deg); }
 }
 
+/* ---------- Window tag: the temperature, taped to the glass ---------- */
+
+/* The tape holds the top edge, so the bottom flutters a little on hover */
+.desk [id="window/tag"] {
+  transform-origin: 50% 0%;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.desk[data-hover="window"] [id="window/tag"] {
+  transform: rotate(4deg) scale(1.05);
+}
+/* No weather, no tag */
+.desk:not([data-has-weather]) [id="window/tag"] {
+  display: none;
+}
+
 /* ---------- Window: clouds drift, the sun turns ---------- */
 
 .desk [id="window/cloud-1"] {

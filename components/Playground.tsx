@@ -164,6 +164,7 @@ export function Playground({
           data-settled={settled ? "" : undefined}
           data-weather={sky.condition}
           data-time={sky.isDay ? "day" : "night"}
+          data-has-weather={weather ? "" : undefined}
         >
           <div
             className="[&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
@@ -197,15 +198,10 @@ export function Playground({
         </div>
       </div>
 
+      {/* Only shown when previewing with ?weather= or ?time= in the URL */}
       {preview ? (
         <p className="mt-3 text-right text-sm text-charcoal">
           Previewing {preview.condition} weather at {preview.isDay ? "day" : "night"}
-        </p>
-      ) : weather ? (
-        <p className="mt-3 text-right text-sm text-charcoal">
-          <span aria-hidden="true">{weatherIcon(weather)} </span>
-          Outside my window in Hayward, CA right now: {weather.temperatureF}°F and{" "}
-          {weather.description}.
         </p>
       ) : null}
 
@@ -284,18 +280,6 @@ type SkyState = { condition: DeskWeatherCondition; isDay: boolean };
 
 function isCondition(value: string | null): value is DeskWeatherCondition {
   return (deskWeatherConditions as readonly string[]).includes(value ?? "");
-}
-
-function weatherIcon({ condition, isDay }: SkyState) {
-  const icons: Record<DeskWeatherCondition, string> = {
-    clear: isDay ? "☀️" : "🌙",
-    partly: isDay ? "⛅" : "☁️",
-    cloudy: "☁️",
-    rain: "🌧️",
-    snow: "❄️",
-    storm: "⛈️",
-  };
-  return icons[condition];
 }
 
 /** How long the clicked object hops before the laptop screen starts to open, in ms. */

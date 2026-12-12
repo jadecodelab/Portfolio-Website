@@ -21,6 +21,17 @@ export default async function PlaygroundPage() {
     getDeskWeather(),
   ]);
 
+  // The tag under the window shows the live temperature (hidden by CSS without weather)
+  const temperature = weather ? `${weather.temperatureF}°F` : "";
+  const scene = sceneSvg
+    .replace("{{temperature}}", temperature)
+    .replace(
+      "a plant and a window",
+      weather
+        ? `a plant and a window, with a note on it reading ${temperature} in Hayward, CA`
+        : "a plant and a window",
+    );
+
   // Posts with a live demo, oldest first, so the list reads as a progression
   const apps: PlaygroundApp[] = posts
     .filter((post) => post.frontmatter.demo)
@@ -49,7 +60,7 @@ export default async function PlaygroundPage() {
       </div>
 
       <div style={enterDelay(120)} className="motion-enter mt-10">
-        <Playground apps={apps} sceneSvg={sceneSvg} weather={weather} />
+        <Playground apps={apps} sceneSvg={scene} weather={weather} />
       </div>
     </section>
   );
