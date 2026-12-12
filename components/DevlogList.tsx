@@ -12,9 +12,22 @@ export type DevlogListItem = {
   summary?: string;
   series: DevlogSeries;
   image?: string;
+  /** Has a live demo that runs on the post page */
+  playable?: boolean;
 };
 
-type Filter = "All" | DevlogSeries;
+type Filter = "All" | "Playable" | DevlogSeries;
+
+export function PlayableBadge() {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-jade-deep/30 bg-white px-2.5 py-0.5 text-xs font-semibold text-jade-deep">
+      <svg aria-hidden="true" viewBox="0 0 16 16" className="h-2.5 w-2.5 fill-current">
+        <path d="M4 2.5v11l9-5.5z" />
+      </svg>
+      Playable
+    </span>
+  );
+}
 
 function formatDay(date: string) {
   return new Intl.DateTimeFormat("en", {
@@ -42,7 +55,10 @@ export function DevlogList({
   const [filter, setFilter] = useState<Filter>("All");
 
   const counts = useMemo(() => {
-    const result = new Map<Filter, number>([["All", posts.length]]);
+    const result = new Map<Filter, number>([
+      ["All", posts.length],
+      ["Playable", posts.filter((post) => post.playable).length],
+    ]);
     for (const post of posts) {
       result.set(post.series, (result.get(post.series) ?? 0) + 1);
     }
@@ -51,13 +67,18 @@ export function DevlogList({
 
   const filters: Filter[] = [
     "All",
+    ...((counts.get("Playable") ?? 0) > 0 ? (["Playable"] as const) : []),
     ...series.filter((name) => (counts.get(name) ?? 0) > 0),
   ];
 
   // Group visible posts by month, newest first (posts arrive sorted by date)
   const groups = useMemo(() => {
     const visible =
-      filter === "All" ? posts : posts.filter((post) => post.series === filter);
+      filter === "All"
+        ? posts
+        : filter === "Playable"
+          ? posts.filter((post) => post.playable)
+          : posts.filter((post) => post.series === filter);
     const byMonth: { month: string; posts: DevlogListItem[] }[] = [];
     for (const post of visible) {
       const month = formatMonth(post.date);
@@ -129,6 +150,7 @@ export function DevlogList({
                         <span className="rounded-full bg-jade-deep/10 px-2.5 py-0.5 text-xs font-semibold text-jade-deep">
                           {post.series}
                         </span>
+                        {post.playable ? <PlayableBadge /> : null}
                         <time
                           dateTime={post.date}
                           className="text-xs font-medium text-charcoal/70 sm:hidden"

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HeroVisual } from "@/components/HeroVisual";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ContactPanel } from "@/components/ContactPanel";
+import { PlayableBadge } from "@/components/DevlogList";
 import { designProjects } from "@/lib/design";
 import { enterDelay, revealDelay } from "@/lib/motion";
 import { getAllDevlogPosts, getAllProjects } from "@/lib/mdx";
@@ -183,12 +184,15 @@ export default async function HomePage() {
                   href={`/devlog/${post.slug}`}
                   className="group block rounded-lg p-4 transition hover:bg-white/80 sm:-mx-4"
                 >
-                  <time
-                    dateTime={post.frontmatter.date}
-                    className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80"
-                  >
-                    {formatDate(post.frontmatter.date)}
-                  </time>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <time
+                      dateTime={post.frontmatter.date}
+                      className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80"
+                    >
+                      {formatDate(post.frontmatter.date)}
+                    </time>
+                    {post.frontmatter.demo ? <PlayableBadge /> : null}
+                  </div>
                   <h3 className="mt-1 font-display text-lg font-medium text-ink transition group-hover:text-jade-deep">
                     {post.frontmatter.title}
                   </h3>

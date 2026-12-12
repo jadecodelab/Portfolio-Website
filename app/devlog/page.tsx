@@ -18,7 +18,8 @@ export default async function DevlogPage() {
     date: post.frontmatter.date,
     summary: post.frontmatter.summary,
     series: getDevlogSeries(post.frontmatter.title, post.frontmatter.tags),
-    image: getFirstImage(post.body),
+    image: getFirstImage(post.body) ?? post.frontmatter.demo?.poster,
+    playable: Boolean(post.frontmatter.demo),
   }));
 
   return (

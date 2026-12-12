@@ -17,6 +17,15 @@ export type ContentDetail = {
   value: string;
 };
 
+/** A live app that can be played in place: drives the home Playground and the "Playable" badge. */
+export type ContentDemo = {
+  href: string;
+  /** Path under /public for the still shown before the app loads */
+  poster?: string;
+  /** One playful line telling a visitor what to try */
+  hint?: string;
+};
+
 export type MdxFrontmatter = {
   title: string;
   date: string;
@@ -29,6 +38,7 @@ export type MdxFrontmatter = {
   cover?: string;
   /** Facts shown in a case study's header panel, e.g. Role, Duration */
   details: ContentDetail[];
+  demo?: ContentDemo;
 };
 
 export type MdxSource = {
@@ -93,6 +103,18 @@ function normalizeDetails(value: unknown): ContentDetail[] {
   });
 }
 
+function normalizeDemo(value: unknown): ContentDemo | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const demo = value as Record<string, unknown>;
+  if (typeof demo.href !== "string") return undefined;
+
+  return {
+    href: demo.href,
+    poster: typeof demo.poster === "string" ? demo.poster : undefined,
+    hint: typeof demo.hint === "string" ? demo.hint : undefined,
+  };
+}
+
 function normalizeFrontmatter(data: Record<string, unknown>): MdxFrontmatter {
   return {
     title: typeof data.title === "string" ? data.title : "Untitled",
@@ -104,6 +126,7 @@ function normalizeFrontmatter(data: Record<string, unknown>): MdxFrontmatter {
     featured: typeof data.featured === "boolean" ? data.featured : undefined,
     cover: typeof data.cover === "string" ? data.cover : undefined,
     details: normalizeDetails(data.details),
+    demo: normalizeDemo(data.demo),
   };
 }
 
