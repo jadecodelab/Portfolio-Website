@@ -31,7 +31,7 @@ export function DevlogCard({
 }: DevlogCardProps) {
   return (
     <article className="flex h-full flex-col rounded-lg border border-ink/10 bg-cream p-5 transition hover:border-jade-soft">
-      <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-soft">
+      <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
         {formatDate(date)}
       </p>
       <Link href={`/devlog/${slug}`} className="group mt-2 inline-block">

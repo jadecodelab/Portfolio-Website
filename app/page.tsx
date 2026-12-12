@@ -117,7 +117,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-soft">
+            <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
               Featured projects
             </p>
             <h2 className="mt-2 font-display text-3xl font-medium text-ink">

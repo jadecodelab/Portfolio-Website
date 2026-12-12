@@ -10,10 +10,23 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
 });
 
+const siteDescription =
+  "Portfolio of Ngoc (Jade) Hui, a Computer Science student at Cal State East Bay building full-stack apps, grounded in a UX/UI design background.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jade-hui-portfolio.vercel.app"),
   title: "Ngoc Hui | Full-stack Developer",
-  description:
-    "Portfolio for Ngoc Hui, a Computer Science student building full-stack projects and AI agent workflows.",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Ngoc Hui",
+    title: "Ngoc Hui | Full-stack Developer",
+    description: siteDescription,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

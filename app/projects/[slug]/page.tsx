@@ -16,11 +16,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await getCompiledProjectBySlug(slug);
 
+  const title = project
+    ? `${project.frontmatter.title} | Ngoc Hui`
+    : "Project | Ngoc Hui";
+  const description = project?.frontmatter.summary;
+
   return {
-    title: project
-      ? `${project.frontmatter.title} | Ngoc Hui`
-      : "Project | Ngoc Hui",
-    description: project?.frontmatter.summary,
+    title,
+    description,
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `/projects/${slug}`,
+    },
   };
 }
 

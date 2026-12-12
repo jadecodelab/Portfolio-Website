@@ -52,7 +52,7 @@ export default async function DevlogPostPage({
         ← Back to devlog
       </Link>
 
-      <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-soft">
+      <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
         {formatDate(post.frontmatter.date)}
       </p>
       <h1 className="mt-2 font-display text-4xl font-medium text-ink">

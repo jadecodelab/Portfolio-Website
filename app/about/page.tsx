@@ -11,7 +11,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <article className="mx-auto max-w-5xl px-5 py-20 sm:px-6 lg:px-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-soft">
+      <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
         About
       </p>
       <h1 className="mt-2 font-display text-4xl font-medium text-ink">

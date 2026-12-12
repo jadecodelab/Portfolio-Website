@@ -11,7 +11,7 @@ export default async function DevlogPage() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-soft">
+        <p className="text-xs font-semibold uppercase tracking-[0.04em] text-jade-deep/80">
           Project Journal
         </p>
         <h1 className="mt-2 font-display text-4xl font-medium text-ink">
