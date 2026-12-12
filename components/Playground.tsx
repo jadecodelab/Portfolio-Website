@@ -1,151 +1,208 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { deskObjects, deskScene, type DeskBox } from "@/lib/playground";
 
 export type PlaygroundApp = {
   slug: string;
   title: string;
   href: string;
-  poster?: string;
+  /** Which object on the desk opens it */
+  object?: string;
   hint?: string;
 };
 
+/** Position a box given in scene units as percentages of the scene. */
+function placeOnScene({ x, y, w, h }: DeskBox) {
+  return {
+    left: `${(x / deskScene.width) * 100}%`,
+    top: `${(y / deskScene.height) * 100}%`,
+    width: `${(w / deskScene.width) * 100}%`,
+    height: `${(h / deskScene.height) * 100}%`,
+  };
+}
+
 /**
- * One browser window that runs whichever small app is picked. Nothing loads
- * until the visitor presses Play; after that, picking another app loads it
- * right away, since they've already opted in.
+ * An illustrated desk where each object opens one of the small apps. The
+ * drawing is inline SVG, so later steps can animate its named layers; the
+ * clickable areas are real buttons laid over it.
  */
-export function Playground({ apps }: { apps: PlaygroundApp[] }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [started, setStarted] = useState(false);
-  const active = apps[activeIndex];
+export function Playground({ apps, sceneSvg }: { apps: PlaygroundApp[]; sceneSvg: string }) {
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
+  const active = apps.find((app) => app.slug === openSlug);
+  const isPhone = useIsPhone();
 
-  if (!active) return null;
+  const openApp = (slug: string, trigger: HTMLButtonElement) => {
+    lastTrigger.current = trigger;
+    setOpenSlug(slug);
+  };
 
-  const url = new URL(active.href);
-  const displayUrl = `${url.host}${url.pathname.replace(/\/$/, "")}`;
+  const close = useCallback(() => {
+    setOpenSlug(null);
+    // Give focus back to whatever opened the app
+    requestAnimationFrame(() => lastTrigger.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    if (!active) return;
+    backButton.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    // On phones the app fills the screen, so stop the page behind it scrolling
+    const previousOverflow = document.body.style.overflow;
+    if (isPhone) document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [active, close, isPhone]);
+
+  const displayUrl = active
+    ? (() => {
+        const url = new URL(active.href);
+        return `${url.host}${url.pathname.replace(/\/$/, "")}`;
+      })()
+    : "";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:gap-8">
-      {/* App picker: a scrolling row on small screens, a list beside the window on large */}
-      <ul
-        aria-label="Choose an app"
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0"
-      >
-        {apps.map((app, index) => {
-          const selected = index === activeIndex;
-          return (
-            <li key={app.slug} className="shrink-0 lg:shrink">
+    <div>
+      <div className="relative overflow-hidden rounded-2xl border border-ink/10 bg-[#F3EEE3] shadow-[0_30px_60px_-30px_rgb(15_27_23/0.35)]">
+        <div inert={Boolean(active)}>
+          <div
+            className="[&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+            dangerouslySetInnerHTML={{ __html: sceneSvg }}
+          />
+
+          {apps.map((app) => {
+            const spot = app.object ? deskObjects[app.object] : undefined;
+            if (!spot) return null;
+            return (
               <button
+                key={app.slug}
                 type="button"
-                aria-pressed={selected}
-                onClick={() => setActiveIndex(index)}
-                className={`group flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition ${
-                  selected
-                    ? "border-jade-soft/70 bg-white/10 text-cream"
-                    : "border-transparent text-cream/70 hover:border-cream/15 hover:bg-white/5 hover:text-cream"
-                }`}
+                onClick={(event) => openApp(app.slug, event.currentTarget)}
+                style={placeOnScene(spot)}
+                className="group absolute rounded-xl outline-none focus-visible:ring-4 focus-visible:ring-jade-deep/50"
               >
-                <span className="relative h-9 w-12 shrink-0 overflow-hidden rounded border border-cream/15 bg-cream/10">
-                  {app.poster ? (
-                    <Image
-                      src={app.poster}
-                      alt=""
-                      fill
-                      sizes="48px"
-                      className="object-cover object-top"
-                    />
-                  ) : null}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-semibold text-cream opacity-0 shadow-md transition group-hover:opacity-100 group-focus-visible:opacity-100 sm:block ${
+                    spot.label === "above" ? "bottom-full mb-2" : "top-full mt-2"
+                  }`}
+                >
+                  ▶ {app.title}
                 </span>
-                <span className="min-w-0">
-                  <span className="block whitespace-nowrap text-sm font-semibold">
-                    {app.title}
-                  </span>
-                  <span className="block text-xs text-cream/60">
-                    App {String(index + 1).padStart(2, "0")}
-                  </span>
-                </span>
-                {selected ? (
-                  <span
-                    aria-hidden="true"
-                    className="ml-auto hidden h-2 w-2 rounded-full bg-jade-soft lg:block"
-                  />
-                ) : null}
+                <span className="sr-only">Play {app.title}</span>
               </button>
-            </li>
+            );
+          })}
+        </div>
+
+        {active ? (
+          <PhoneSafe portal={isPhone}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${active.title}, live demo`}
+            className="fixed inset-0 z-[60] flex flex-col bg-white sm:absolute sm:z-10"
+          >
+            <div className="flex items-center gap-2 border-b border-ink/10 bg-[#f1efe9] px-3 py-2">
+              <button
+                ref={backButton}
+                type="button"
+                onClick={close}
+                className="shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold text-jade-deep transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-jade-deep"
+              >
+                ← Back to desk
+              </button>
+              <span className="min-w-0 truncate rounded-md bg-white px-2.5 py-0.5 text-[11px] font-medium text-charcoal/70">
+                {displayUrl}
+              </span>
+              <a
+                href={active.href}
+                target="_blank"
+                rel="noreferrer"
+                className="ml-auto shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-jade-deep transition hover:bg-white"
+              >
+                Full screen ↗<span className="sr-only"> (opens {active.title} in a new tab)</span>
+              </a>
+            </div>
+
+            <iframe
+              key={active.slug}
+              title={`${active.title}, live demo`}
+              src={active.href}
+              className="min-h-0 w-full flex-1"
+            />
+
+            <div className="flex flex-col gap-1 border-t border-ink/10 bg-cream px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <p className="text-sm text-charcoal">{active.hint}</p>
+              <Link
+                href={`/devlog/${active.slug}`}
+                className="shrink-0 text-sm font-semibold text-jade-deep transition hover:text-ink"
+              >
+                How I built it →
+              </Link>
+            </div>
+          </div>
+          </PhoneSafe>
+        ) : null}
+      </div>
+
+      {/* The same apps as a plain list: clearer on small screens and for keyboard users */}
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-sm text-charcoal">Or pick one:</span>
+        {apps.map((app) => {
+          const selected = app.slug === openSlug;
+          return (
+            <button
+              key={app.slug}
+              type="button"
+              aria-pressed={selected}
+              onClick={(event) => openApp(app.slug, event.currentTarget)}
+              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${
+                selected
+                  ? "border-jade-deep bg-jade-deep text-cream"
+                  : "border-ink/15 bg-white/60 text-charcoal hover:border-jade-deep/50 hover:text-jade-deep"
+              }`}
+            >
+              {app.title}
+            </button>
           );
         })}
-      </ul>
-
-      <div className="min-w-0">
-        <figure className="overflow-hidden rounded-xl border border-cream/15 bg-white shadow-[0_30px_60px_-25px_rgb(0_0_0/0.6)]">
-          {/* Browser chrome */}
-          <div className="flex items-center gap-1.5 border-b border-ink/10 bg-[#f1efe9] px-3 py-2">
-            <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#e5a29a]" />
-            <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#e8cf8f]" />
-            <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#9fcba9]" />
-            <span className="ml-3 min-w-0 truncate rounded-md bg-white px-2.5 py-0.5 text-[11px] font-medium text-charcoal/70">
-              {displayUrl}
-            </span>
-            <a
-              href={active.href}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold text-jade-deep transition hover:bg-white"
-            >
-              Full screen ↗<span className="sr-only"> (opens {active.title} in a new tab)</span>
-            </a>
-          </div>
-
-          <div className="relative h-[460px] bg-cream sm:h-[560px]">
-            {started ? (
-              <iframe
-                key={active.slug}
-                title={`${active.title}, live demo`}
-                src={active.href}
-                className="h-full w-full"
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setStarted(true)}
-                className="group absolute inset-0 block w-full"
-              >
-                {active.poster ? (
-                  <Image
-                    src={active.poster}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 760px, 100vw"
-                    className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
-                  />
-                ) : null}
-                <span className="absolute inset-0 bg-ink/35 transition group-hover:bg-ink/25" />
-                <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 rounded-full bg-jade-deep px-6 py-3.5 text-base font-semibold text-cream shadow-lg ring-4 ring-cream/30 transition group-hover:scale-105 group-hover:bg-ink motion-reduce:group-hover:scale-100">
-                  <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 fill-current">
-                    <path d="M4 2.5v11l9-5.5z" />
-                  </svg>
-                  Play {active.title}
-                </span>
-              </button>
-            )}
-          </div>
-        </figure>
-
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-          <p aria-live="polite" className="text-sm leading-6 text-cream/80">
-            {active.hint}
-          </p>
-          <Link
-            href={`/devlog/${active.slug}`}
-            className="shrink-0 text-sm font-semibold text-jade-soft transition hover:text-cream"
-          >
-            How I built it →
-          </Link>
-        </div>
       </div>
     </div>
   );
+}
+
+const phoneQuery = "(max-width: 639px)";
+
+function useIsPhone() {
+  const [isPhone, setIsPhone] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia(phoneQuery);
+    const update = () => setIsPhone(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return isPhone;
+}
+
+/**
+ * On phones the app window fills the screen. A parent with a transform (the
+ * page's fade-in animation) would trap position: fixed inside it, so render
+ * the window at the end of <body> instead.
+ */
+function PhoneSafe({ portal, children }: { portal: boolean; children: ReactNode }) {
+  return portal ? createPortal(children, document.body) : <>{children}</>;
 }

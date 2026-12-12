@@ -1,0 +1,167 @@
+<svg role="img" aria-label="An illustrated desk with a sketchbook, a calculator, a tic-tac-toe sticky note, a laptop, a tiny TV, a plant and a window" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g id="wall">
+    <rect id="wall/bg" width="1200" height="470" fill="#F3EEE3"/>
+    <circle id="wall/blob-1" cx="250" cy="150" r="120" fill="#E6EDE9"/>
+    <circle id="wall/blob-2" cx="1010" cy="380" r="90" fill="#F6E2D3"/>
+  </g>
+
+  <g id="window">
+    <rect id="window/sky" x="868" y="48" width="244" height="174" rx="10" fill="#BFE3EF"/>
+    <g id="window/sun">
+      <circle cx="1060" cy="98" r="24" fill="#FFD166" stroke="#1F2D28" stroke-width="3"/>
+      <g id="window/sun-rays" stroke="#F0A64A" stroke-width="3">
+        <path d="M1060 62v-8M1060 142v-8M1024 98h-8M1104 98h-8M1035 73l-6-6M1091 129l-6-6M1085 73l6-6M1029 129l6-6"/>
+      </g>
+    </g>
+    <path id="window/cloud-1" d="M900 150c0-14 12-24 26-22 4-12 16-20 30-18 14 2 24 12 25 25 12 1 21 10 21 21 0 12-10 20-22 20h-60c-11 0-20-8-20-18 0-4 0-6 0-8z" fill="#FFFFFF" stroke="#1F2D28" stroke-width="3"/>
+    <path id="window/cloud-2" d="M1012 188c0-9 8-16 17-15 3-8 11-13 20-12 9 1 16 8 16 17 8 1 14 7 14 14 0 8-7 13-15 13h-38c-8 0-14-6-14-12z" fill="#FFFFFF" stroke="#1F2D28" stroke-width="3"/>
+    <g id="window/rain" stroke="#5B9BD5" stroke-width="3" opacity="0">
+      <path d="M915 180l-4 10M945 185l-4 10M975 180l-4 10M1030 200l-4 10M1060 195l-4 10"/>
+    </g>
+    <g id="window/frame" stroke="#1F2D28" stroke-width="4">
+      <rect x="868" y="48" width="244" height="174" rx="10" fill="none"/>
+      <path d="M990 48v174M868 135h244" stroke="#1B4D3E" stroke-width="6"/>
+    </g>
+    <rect id="window/sill" x="852" y="222" width="276" height="16" rx="6" fill="#1B4D3E" stroke="#1F2D28" stroke-width="3"/>
+  </g>
+
+  <g id="desk">
+    <rect id="desk/top" x="0" y="452" width="1200" height="30" fill="#E9D3AE" stroke="#1F2D28" stroke-width="3"/>
+    <rect id="desk/front" x="0" y="482" width="1200" height="238" fill="#D9BC8E"/>
+    <g id="desk/drawer" stroke="#1F2D28" stroke-width="3">
+      <rect x="470" y="510" width="260" height="90" rx="12" fill="#E2C79C"/>
+      <rect x="570" y="546" width="60" height="14" rx="7" fill="#1B4D3E"/>
+    </g>
+  </g>
+
+  <g id="shadows" fill="#1F2D28" opacity="0.12">
+    <ellipse id="shadow/sketchbook" cx="158" cy="458" rx="100" ry="8"/>
+    <ellipse id="shadow/calculator" cx="332" cy="458" rx="58" ry="7"/>
+    <ellipse id="shadow/laptop" cx="610" cy="458" rx="220" ry="8"/>
+    <ellipse id="shadow/tv" cx="910" cy="458" rx="88" ry="8"/>
+    <ellipse id="shadow/plant" cx="1078" cy="458" rx="52" ry="7"/>
+  </g>
+
+  <g id="sketchbook">
+    <rect id="sketchbook/cover" x="62" y="258" width="192" height="196" rx="12" fill="#1B4D3E" stroke="#1F2D28" stroke-width="3"/>
+    <rect id="sketchbook/page" x="72" y="272" width="172" height="174" rx="8" fill="#FFFFFF" stroke="#1F2D28" stroke-width="3"/>
+    <g id="sketchbook/grid" stroke="#A8D8E6" stroke-width="1.5">
+      <path d="M72 300h172M72 328h172M72 356h172M72 384h172M72 412h172M100 272v174M128 272v174M156 272v174M184 272v174M212 272v174"/>
+    </g>
+    <path id="sketchbook/doodle-star" d="M110 300l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" stroke="#F0466E" stroke-width="3.5"/>
+    <path id="sketchbook/doodle-heart" d="M196 334c-6-12-26-10-26 6 0 14 26 26 26 26s26-12 26-26c0-16-20-18-26-6z" stroke="#1B4D3E" stroke-width="3.5"/>
+    <path id="sketchbook/doodle-squiggle" d="M92 412c12-14 22 14 34 0s22 14 34 0 22 14 34 0 22 14 34 0" stroke="#F0A64A" stroke-width="3.5"/>
+    <g id="sketchbook/spiral" fill="#F3EEE3" stroke="#1F2D28" stroke-width="2.5">
+      <circle cx="90" cy="264" r="6"/><circle cx="118" cy="264" r="6"/><circle cx="146" cy="264" r="6"/><circle cx="174" cy="264" r="6"/><circle cx="202" cy="264" r="6"/><circle cx="230" cy="264" r="6"/>
+    </g>
+    <g id="sketchbook/pencil" transform="rotate(-28 230 430)">
+      <rect x="196" y="424" width="70" height="12" rx="3" fill="#FFD166" stroke="#1F2D28" stroke-width="2.5"/>
+      <path d="M266 424l14 6-14 6z" fill="#F6E2D3" stroke="#1F2D28" stroke-width="2.5"/>
+      <rect x="188" y="424" width="10" height="12" rx="2" fill="#F0466E" stroke="#1F2D28" stroke-width="2.5"/>
+    </g>
+  </g>
+
+  <g id="calculator">
+    <rect id="calculator/body" x="276" y="292" width="112" height="162" rx="16" fill="#FFFFFF" stroke="#1F2D28" stroke-width="3"/>
+    <rect id="calculator/display" x="288" y="304" width="88" height="30" rx="8" fill="#E8F3EF" stroke="#1F2D28" stroke-width="2.5"/>
+    <path id="calculator/display-digits" d="M352 312v14M360 312h8v7h-8v7h8" stroke="#1B4D3E" stroke-width="2.5"/>
+    <g id="calculator/buttons" stroke="#1F2D28" stroke-width="2">
+      <rect id="calculator/button-clover" x="288" y="344" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-clear" x="311" y="344" width="18" height="18" rx="5" fill="#F0466E"/>
+      <rect id="calculator/button-back" x="334" y="344" width="18" height="18" rx="5" fill="#FFD166"/>
+      <rect id="calculator/button-divide" x="357" y="344" width="18" height="18" rx="5" fill="#6CC09C"/>
+      <rect id="calculator/button-7" x="288" y="367" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-8" x="311" y="367" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-9" x="334" y="367" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-times" x="357" y="367" width="18" height="18" rx="5" fill="#6CC09C"/>
+      <rect id="calculator/button-4" x="288" y="390" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-5" x="311" y="390" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-6" x="334" y="390" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-minus" x="357" y="390" width="18" height="18" rx="5" fill="#6CC09C"/>
+      <rect id="calculator/button-1" x="288" y="413" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-2" x="311" y="413" width="18" height="18" rx="5" fill="#EEF0F2"/>
+      <rect id="calculator/button-equals" x="334" y="413" width="41" height="18" rx="5" fill="#3D8E70"/>
+    </g>
+  </g>
+
+  <g id="laptop">
+    <path id="laptop/base" d="M430 400H790L824 444Q827 452 818 452H402Q393 452 396 444Z" fill="#CFD8D3" stroke="#1F2D28" stroke-width="3"/>
+    <g id="laptop/keyboard" stroke="#8FA39B" stroke-width="5" stroke-linecap="butt">
+      <path id="laptop/keys-row-1" d="M448 409H772" stroke-dasharray="14 4"/>
+      <path id="laptop/keys-row-2" d="M442 418H778" stroke-dasharray="14 4"/>
+      <path id="laptop/keys-row-3" d="M436 427H784" stroke-dasharray="14 4"/>
+    </g>
+    <rect id="laptop/trackpad" x="572" y="434" width="76" height="12" rx="4" fill="#E3E9E6" stroke="#1F2D28" stroke-width="2"/>
+    <rect id="laptop/lid" x="430" y="150" width="360" height="252" rx="16" fill="#0F1B17" stroke="#1F2D28" stroke-width="3"/>
+    <circle id="laptop/camera" cx="610" cy="157" r="2.5" fill="#3D5A50"/>
+    <rect id="screen" x="444" y="164" width="332" height="208" rx="6" fill="#12261F"/>
+    <g id="screen/editor">
+      <path id="screen/title-bar" d="M450 164H770Q776 164 776 170V182H444V170Q444 164 450 164Z" fill="#0B1512"/>
+      <circle id="screen/dot-red" cx="456" cy="173" r="3" fill="#F0466E"/>
+      <circle id="screen/dot-yellow" cx="467" cy="173" r="3" fill="#FFD166"/>
+      <circle id="screen/dot-green" cx="478" cy="173" r="3" fill="#6CC09C"/>
+      <rect id="screen/tab" x="494" y="168" width="64" height="14" rx="3" fill="#1B4D3E"/>
+      <rect id="screen/tab-label" x="502" y="173" width="40" height="4" rx="2" fill="#8CCFAE"/>
+      <rect id="screen/line-number-1" x="452" y="194" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-1"><rect x="470" y="194" width="28" height="5" rx="2.5" fill="#F4A6A6"/><rect x="503" y="194" width="40" height="5" rx="2.5" fill="#8CCFAE"/><rect x="548" y="194" width="16" height="5" rx="2.5" fill="#F7F5F0"/></g>
+      <rect id="screen/line-number-2" x="452" y="208" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-2"><rect x="482" y="208" width="22" height="5" rx="2.5" fill="#F4A6A6"/><rect x="509" y="208" width="30" height="5" rx="2.5" fill="#FFD166"/><rect x="544" y="208" width="44" height="5" rx="2.5" fill="#BFE3EF"/></g>
+      <rect id="screen/line-number-3" x="452" y="222" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-3"><rect x="494" y="222" width="36" height="5" rx="2.5" fill="#8CCFAE"/><rect x="535" y="222" width="20" height="5" rx="2.5" fill="#F7F5F0"/><rect x="560" y="222" width="52" height="5" rx="2.5" fill="#FFD166"/></g>
+      <rect id="screen/line-number-4" x="452" y="236" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-4"><rect x="494" y="236" width="18" height="5" rx="2.5" fill="#F4A6A6"/><rect x="517" y="236" width="60" height="5" rx="2.5" fill="#BFE3EF"/></g>
+      <rect id="screen/line-number-5" x="452" y="250" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-5"><rect x="482" y="250" width="10" height="5" rx="2.5" fill="#F7F5F0"/></g>
+      <rect id="screen/line-number-6" x="452" y="264" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <rect id="screen/line-number-7" x="452" y="278" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-7"><rect x="470" y="278" width="30" height="5" rx="2.5" fill="#F4A6A6"/><rect x="505" y="278" width="34" height="5" rx="2.5" fill="#8CCFAE"/><rect x="544" y="278" width="24" height="5" rx="2.5" fill="#F7F5F0"/></g>
+      <rect id="screen/line-number-8" x="452" y="292" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-8"><rect x="482" y="292" width="44" height="5" rx="2.5" fill="#BFE3EF"/><rect x="531" y="292" width="28" height="5" rx="2.5" fill="#FFD166"/></g>
+      <rect id="screen/line-number-9" x="452" y="306" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-9"><rect x="494" y="306" width="24" height="5" rx="2.5" fill="#F4A6A6"/><rect x="523" y="306" width="64" height="5" rx="2.5" fill="#8CCFAE"/></g>
+      <rect id="screen/line-number-10" x="452" y="320" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-10"><rect x="482" y="320" width="10" height="5" rx="2.5" fill="#F7F5F0"/></g>
+      <rect id="screen/line-number-11" x="452" y="334" width="8" height="5" rx="2.5" fill="#3D5A50"/>
+      <g id="screen/code-line-11"><rect x="470" y="334" width="52" height="5" rx="2.5" fill="#BFE3EF"/><rect x="527" y="334" width="18" height="5" rx="2.5" fill="#FFD166"/></g>
+      <rect id="screen/cursor" x="550" y="332" width="2.5" height="9" rx="1" fill="#F7F5F0"/>
+    </g>
+    <path id="laptop/chin-logo" d="M612 382v6c0 2-1.5 3-3 3" stroke="#3D5A50" stroke-width="2"/>
+  </g>
+
+  <g id="sticky-note">
+    <path id="sticky-note/paper" d="M202.036 114.112L106.751 102.413C104.559 102.144 102.563 103.703 102.294 105.896L90.5944 201.18C90.3252 203.373 91.8844 205.369 94.0771 205.638L189.362 217.337C191.554 217.606 193.55 216.047 193.819 213.854L205.519 118.57C205.788 116.377 204.229 114.382 202.036 114.112Z" fill="#FFE58A" stroke="#1F2D28" stroke-width="3"/>
+    <path id="sticky-note/tape" opacity="0.9" d="M172.486 100.409L138.739 96.2654C137.095 96.0635 135.598 97.233 135.396 98.8775L133.933 110.788C133.732 112.433 134.901 113.929 136.545 114.131L170.292 118.275C171.937 118.477 173.433 117.307 173.635 115.663L175.098 103.752C175.3 102.108 174.13 100.611 172.486 100.409Z" fill="#F7F5F0" stroke="#1F2D28" stroke-width="2"/>
+    <path id="sticky-note/grid" d="M134.334 123.935L125.56 195.398M168.081 128.078L159.306 199.542M111.558 145.319L183.022 154.093M108.634 169.14L180.097 177.914" stroke="#1F2D28" stroke-width="3"/>
+    <path id="sticky-note/mark-x-1" d="M116.973 125.833L127.3 140.199M128.884 127.296L115.389 138.736" stroke="#F0466E" stroke-width="3.5"/>
+    <path id="sticky-note/mark-o-1" d="M153.768 162.591C153.297 166.429 149.804 169.157 145.967 168.686C142.13 168.215 139.401 164.722 139.872 160.885C140.344 157.048 143.836 154.319 147.673 154.79C151.51 155.262 154.239 158.754 153.768 162.591Z" stroke="#1B4D3E" stroke-width="3.5"/>
+    <path id="sticky-note/mark-x-2" d="M166.706 180.3L177.033 194.666M178.617 181.763L165.122 193.203" stroke="#F0466E" stroke-width="3.5"/>
+    <path id="sticky-note/mark-o-2" d="M182.621 140.946C182.15 144.783 178.657 147.512 174.82 147.041C170.983 146.57 168.254 143.077 168.725 139.24C169.196 135.403 172.689 132.674 176.526 133.145C180.363 133.617 183.092 137.109 182.621 140.946Z" stroke="#1B4D3E" stroke-width="3.5"/>
+  </g>
+
+  <g id="tv">
+    <path id="tv/antenna-left" d="M900 312l-26-46" stroke="#1F2D28" stroke-width="3"/>
+    <path id="tv/antenna-right" d="M920 312l30-52" stroke="#1F2D28" stroke-width="3"/>
+    <circle id="tv/antenna-tip-left" cx="873" cy="264" r="5" fill="#F0466E" stroke="#1F2D28" stroke-width="2.5"/>
+    <circle id="tv/antenna-tip-right" cx="951" cy="258" r="5" fill="#FFD166" stroke="#1F2D28" stroke-width="2.5"/>
+    <rect id="tv/body" x="834" y="308" width="156" height="128" rx="22" fill="#F6C9C3" stroke="#1F2D28" stroke-width="3"/>
+    <rect id="tv/screen" x="848" y="322" width="100" height="100" rx="16" fill="#5A1E1E" stroke="#1F2D28" stroke-width="3"/>
+    <g id="tv/gif-frame">
+      <circle cx="898" cy="372" r="24" fill="#FFD166"/>
+      <circle cx="890" cy="366" r="3" fill="#1F2D28"/><circle cx="906" cy="366" r="3" fill="#1F2D28"/>
+      <path d="M888 378c5 6 15 6 20 0" stroke="#1F2D28" stroke-width="3"/>
+    </g>
+    <path id="tv/scanlines" d="M852 340h92M852 356h92M852 388h92M852 404h92" stroke="#FFFFFF" stroke-width="1.5" opacity="0.12"/>
+    <circle id="tv/knob-1" cx="969" cy="346" r="8" fill="#5A1E1E" stroke="#1F2D28" stroke-width="2.5"/>
+    <circle id="tv/knob-2" cx="969" cy="372" r="8" fill="#5A1E1E" stroke="#1F2D28" stroke-width="2.5"/>
+    <path id="tv/speaker" d="M960 396h18M960 404h18M960 412h18" stroke="#1F2D28" stroke-width="2.5"/>
+    <path id="tv/legs" d="M858 436l-8 18M966 436l8 18" stroke="#1F2D28" stroke-width="4"/>
+  </g>
+
+  <g id="plant">
+    <path id="plant/leaf-1" d="M1078 380c-30-10-44-40-34-62 26 6 38 34 34 62z" fill="#6CC09C" stroke="#1F2D28" stroke-width="3"/>
+    <path id="plant/leaf-2" d="M1080 380c26-14 34-44 22-64-24 10-32 38-22 64z" fill="#3D8E70" stroke="#1F2D28" stroke-width="3"/>
+    <path id="plant/leaf-3" d="M1079 382c-4-30 4-56 0-80-14 22-12 54 0 80z" fill="#7FA396" stroke="#1F2D28" stroke-width="3"/>
+    <path id="plant/pot" d="M1040 378h78l-10 76h-58z" fill="#F0A64A" stroke="#1F2D28" stroke-width="3"/>
+    <rect id="plant/pot-rim" x="1034" y="372" width="90" height="16" rx="5" fill="#F7B867" stroke="#1F2D28" stroke-width="3"/>
+  </g>
+</svg>

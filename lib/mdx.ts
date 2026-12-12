@@ -20,6 +20,8 @@ export type ContentDetail = {
 /** A live app that can be played in place: drives the home Playground and the "Playable" badge. */
 export type ContentDemo = {
   href: string;
+  /** The object on the Playground desk that opens this app, e.g. "calculator" */
+  object?: string;
   /** Path under /public for the still shown before the app loads */
   poster?: string;
   /** One playful line telling a visitor what to try */
@@ -110,6 +112,7 @@ function normalizeDemo(value: unknown): ContentDemo | undefined {
 
   return {
     href: demo.href,
+    object: typeof demo.object === "string" ? demo.object : undefined,
     poster: typeof demo.poster === "string" ? demo.poster : undefined,
     hint: typeof demo.hint === "string" ? demo.hint : undefined,
   };
