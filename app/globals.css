@@ -24,6 +24,23 @@ a {
   text-underline-offset: 4px;
 }
 
+/* Faint dot grid behind the home hero, fading out toward the bottom */
+.hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(27 77 62 / 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 85%);
+}
+
+.hero-grid > * {
+  position: relative;
+  z-index: 1;
+}
+
 /* Long-form MDX content on project case studies and devlog posts */
 .content-prose {
   @apply space-y-6 text-base leading-7 text-charcoal;
@@ -65,6 +82,30 @@ a {
     0 0 0 9px #e6ede9,
     0 0 0 10px rgb(27 77 62 / 0.12),
     0 24px 48px -18px rgb(15 27 23 / 0.3);
+}
+
+/* Row of phone-sized screenshots on a jade mat, each with a short label */
+.content-prose .phone-gallery {
+  @apply grid grid-cols-2 gap-x-5 gap-y-8 rounded-2xl border border-ink/10 bg-[#e6ede9] p-5 sm:grid-cols-3 sm:p-8;
+}
+
+.content-prose .phone-gallery figure {
+  @apply m-0;
+}
+
+.content-prose .phone-gallery img {
+  width: 100%;
+  margin: 0;
+  border-radius: 22px;
+  box-shadow: 0 18px 36px -16px rgb(15 27 23 / 0.35);
+}
+
+.content-prose .phone-gallery figcaption {
+  @apply mt-3 text-center text-sm leading-5 text-charcoal;
+}
+
+.content-prose .phone-gallery figcaption strong {
+  @apply block font-semibold text-ink;
 }
 
 /* An italic-only paragraph right after an image is its caption */

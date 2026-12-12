@@ -12,6 +12,11 @@ export type ContentLink = {
   href: string;
 };
 
+export type ContentDetail = {
+  label: string;
+  value: string;
+};
+
 export type MdxFrontmatter = {
   title: string;
   date: string;
@@ -22,6 +27,8 @@ export type MdxFrontmatter = {
   featured?: boolean;
   /** Path under /public for the card image, e.g. "/projects/foo/cover.png" */
   cover?: string;
+  /** Facts shown in a case study's header panel, e.g. Role, Duration */
+  details: ContentDetail[];
 };
 
 export type MdxSource = {
@@ -74,6 +81,18 @@ function normalizeLinks(value: unknown): ContentLink[] {
   return [];
 }
 
+function normalizeDetails(value: unknown): ContentDetail[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is ContentDetail => {
+    return (
+      typeof item === "object" &&
+      item !== null &&
+      typeof item.label === "string" &&
+      typeof item.value === "string"
+    );
+  });
+}
+
 function normalizeFrontmatter(data: Record<string, unknown>): MdxFrontmatter {
   return {
     title: typeof data.title === "string" ? data.title : "Untitled",
@@ -83,7 +102,9 @@ function normalizeFrontmatter(data: Record<string, unknown>): MdxFrontmatter {
     stack: normalizeStringArray(data.stack),
     links: normalizeLinks(data.links),
     featured: typeof data.featured === "boolean" ? data.featured : undefined,
-    cover: typeof data.cover === "string" ? data.cover : undefined,  };
+    cover: typeof data.cover === "string" ? data.cover : undefined,
+    details: normalizeDetails(data.details),
+  };
 }
 
 async function readMdxSource(collection: ContentCollection, slug: string) {

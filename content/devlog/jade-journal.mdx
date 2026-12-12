@@ -17,51 +17,34 @@ I wanted a journal app to document my journey and make it easy to reflect over t
 
 I know using AI with a journal might not sound right to everyone, but it's exactly what I want and what I find helpful. The AI isn't there to polish or rewrite my writing. Instead, it organizes my journal entries and helps me reflect on them over time more accurately and efficiently.
 
-<div className="grid gap-6 md:grid-cols-2">
+<div className="phone-gallery">
   <figure>
-    <img
-      src="/devlog/jade-journal/home.png"
-      alt="Jade Journal home screen"
-      className="w-full rounded-md border border-ink/10"
-    />
-    <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
-      Home screen
-    </figcaption>
+    <img src="/projects/jade-journal/home.png" alt="Jade Journal home screen with streak, entry and word counts, and recent entries" />
+    <figcaption><strong>Home</strong>Streaks, stats, and recent entries</figcaption>
   </figure>
-
-<figure>
-  <img
-    src="/devlog/jade-journal/write.png"
-    alt="Writing a journal entry in Jade Journal"
-    className="w-full rounded-md border border-ink/10"
-  />
-  <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
-    Writing an entry
-  </figcaption>
-</figure>
-
-<figure>
-  <img
-    src="/devlog/jade-journal/timeline.png"
-    alt="Journal entry timeline in Jade Journal"
-    className="w-full rounded-md border border-ink/10"
-  />
-  <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
-    Timeline view
-  </figcaption>
-</figure>
-
   <figure>
-    <img
-      src="/devlog/jade-journal/insights.png"
-      alt="Journal insights screen in Jade Journal"
-      className="w-full rounded-md border border-ink/10"
-    />
-    <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
-      Insights view
-    </figcaption>
+    <img src="/projects/jade-journal/write.png" alt="Writing a journal entry with mood, confidence, and tags" />
+    <figcaption><strong>Write</strong>Writing an entry</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/entry.png" alt="A saved entry with AI Assistant buttons for Improve, Organize, and Insights" />
+    <figcaption><strong>AI Assistant</strong>Improve, Organize, and Insights</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/timeline.png" alt="Calendar timeline with days that have entries highlighted" />
+    <figcaption><strong>Timeline</strong>Calendar view of past entries</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/search.png" alt="Search screen with mood, confidence, date range, and tag filters" />
+    <figcaption><strong>Search</strong>Filter by mood, date, or tag</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/reflect.png" alt="Reflect screen for generating monthly or yearly AI reflections" />
+    <figcaption><strong>Reflect</strong>Monthly and yearly reflections</figcaption>
   </figure>
 </div>
+
+<p className="text-center text-sm text-charcoal/80">Screenshots use sample entries.</p>
 
 This app was built with Claude. My main role was coming up with the idea, deciding on the features I wanted, and deploying it on Railway. It was my first time deploying with Railway. Unlike Vercel, where you can just connect a GitHub repository and hit deploy, Railway required more setup, including configuring environment variables, connecting to PostgreSQL, and integrating the OpenAI API.
 

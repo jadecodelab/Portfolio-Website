@@ -19,20 +19,20 @@ stack:
 links: []
 featured: true
 cover: "/devlog/lead-detail/after.png"
+details:
+  - label: "Role"
+    value: "Frontend contributor"
+  - label: "Duration"
+    value: "July 2026 – Present"
+  - label: "Context"
+    value: "Production CRM in active development"
+  - label: "Codebase"
+    value: "Legacy AngularJS and Kendo UI on .NET 6"
 ---
-
-## Project details
-
-- **Role:** Frontend contributor
-- **Duration:** July 2026 - Present
-- **Context:** A CRM platform in active development, with an AI chatbot layer built on MCP tooling, a RAG knowledge base, and configurable chatbot skills
-- **Codebase:** Legacy AngularJS and Kendo UI on a .NET 6 backend, with a Vietnamese-language interface
-
-![Lead Detail page after the redesign, with a highlighted next-action card, consistent buttons, and a calmer color palette](/devlog/lead-detail/after.png)
 
 ## Overview
 
-MCS is a CRM that sales reps use every day to track leads, appointments, and tasks. My job is to make its busiest pages easier to read and use, without rewriting them. The codebase is mature and built on AngularJS and Kendo UI, so every change has to fit the patterns, components, and conventions that are already there.
+MCS is a CRM that sales reps use every day to track leads, appointments, and tasks. It also has an AI chatbot layer built on MCP tooling, a RAG knowledge base, and configurable chatbot skills. The interface is in Vietnamese, so the screenshots below show Vietnamese labels. My job is to make its busiest pages easier to read and use, without rewriting them. The codebase is mature and built on AngularJS and Kendo UI, so every change has to fit the patterns, components, and conventions that are already there.
 
 Each task followed the same loop: use the page the way a sales rep would, find where it slows them down, redesign it within the existing system, then test the feature end to end. That testing turned up several real bugs hiding behind the UI.
 

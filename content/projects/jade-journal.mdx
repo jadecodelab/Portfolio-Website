@@ -23,13 +23,14 @@ links:
     href: "https://jade-journal.onrender.com"
 featured: true
 cover: "/projects/jade-journal/cover.png"
+details:
+  - label: "Role"
+    value: "Full-stack developer and product designer"
+  - label: "Duration"
+    value: "June 2026 – Present"
+  - label: "Status"
+    value: "Personal project, actively used"
 ---
-
-## Project details
-
-- **Role:** Full-stack developer and product designer
-- **Duration:** June 2026 - Present
-- **Status:** Personal project, actively used
 
 ## Problem
 
@@ -50,6 +51,37 @@ The app includes a clean journal editor with autosave, a searchable entry histor
 The AI assistant includes four focused tools: Improve Writing, Organize, Extract Insights, and Reflect. Improve Writing fixes grammar and clarity while preserving my voice. Organize turns messy thoughts into sections like what happened, how I felt, what I learned, and next steps. Extract Insights identifies recurring wins, challenges, lessons, goals, and tags. Reflect looks across monthly or yearly entries to surface patterns over time.
 
 Jade Journal also includes a session password lock, support for either OpenAI or a local Ollama model, deterministic fallbacks when AI is unavailable, and PWA metadata so it can be installed on desktop or mobile like a real app.
+
+## Screens
+
+Jade Journal is designed mobile-first, so it feels natural to open on a phone at the end of the day. These screens use sample entries.
+
+<div className="phone-gallery">
+  <figure>
+    <img src="/projects/jade-journal/home.png" alt="Home screen with a New Journal Entry button, streak, entry and word counts, an On This Day memory, and recent entries" />
+    <figcaption><strong>Home</strong>Streaks, stats, and an "On this day" memory</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/write.png" alt="Distraction-free editor with title and body fields, autosave status, mood picker, confidence level, and tags" />
+    <figcaption><strong>Write</strong>Distraction-free editor with autosave</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/entry.png" alt="A saved entry with confidence and topic tags, and AI Assistant buttons for Improve, Organize, and Insights" />
+    <figcaption><strong>Entry</strong>AI tools only run when you ask</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/timeline.png" alt="Calendar timeline for December with days that have entries highlighted, and that day's entries listed below" />
+    <figcaption><strong>Timeline</strong>Calendar view of every day you wrote</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/search.png" alt="Search screen with a text box plus mood, confidence, date range, and tag filters" />
+    <figcaption><strong>Search</strong>Filter by mood, confidence, date, or tag</figcaption>
+  </figure>
+  <figure>
+    <img src="/projects/jade-journal/reflect.png" alt="Reflect screen for generating a monthly or yearly AI reflection" />
+    <figcaption><strong>Reflect</strong>Monthly and yearly AI reflections</figcaption>
+  </figure>
+</div>
 
 ## Tech decisions
 
