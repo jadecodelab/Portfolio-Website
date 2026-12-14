@@ -3,7 +3,7 @@ import { getAllProjects } from "@/lib/mdx";
 import { revealDelay } from "@/lib/motion";
 
 export const metadata = {
-  title: "Projects | Ngoc Hui",
+  title: "Projects | Ngoc (Jade) Hui",
 };
 
 export default async function ProjectsPage() {

@@ -18,8 +18,8 @@ export async function generateMetadata({
   const project = await getCompiledProjectBySlug(slug);
 
   const title = project
-    ? `${project.frontmatter.title} | Ngoc Hui`
-    : "Project | Ngoc Hui";
+    ? `${project.frontmatter.title} | Ngoc (Jade) Hui`
+    : "Project | Ngoc (Jade) Hui";
   const description = project?.frontmatter.summary;
 
   return {

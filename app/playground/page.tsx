@@ -9,7 +9,7 @@ import { getDeskWeather } from "@/lib/weather";
 import "./desk.css";
 
 export const metadata = {
-  title: "Playground | Ngoc Hui",
+  title: "Playground | Ngoc (Jade) Hui",
   description:
     "Small apps I built in vanilla JavaScript while working through The Odin Project, playable right in the page.",
 };

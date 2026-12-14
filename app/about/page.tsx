@@ -3,7 +3,7 @@ import { ContactPanel } from "@/components/ContactPanel";
 import { enterDelay, revealDelay } from "@/lib/motion";
 
 export const metadata = {
-  title: "About | Ngoc Hui",
+  title: "About | Ngoc (Jade) Hui",
   description:
     "Ngoc (Jade) Hui: from animation to UX/UI design to computer science, building full-stack apps with a designer's eye.",
 };
@@ -81,7 +81,7 @@ export default function AboutPage() {
             From animation to design to code.
           </h1>
           <p className="mt-6 text-lg leading-8 text-charcoal">
-            I'm Ngoc Hui, and you can also call me Jade. I'm a Computer Science
+            I'm Ngoc (Jade) Hui. I'm a Computer Science
             student at California State University, East Bay, who enjoys
             building full-stack apps that make everyday life easier and more
             enjoyable.

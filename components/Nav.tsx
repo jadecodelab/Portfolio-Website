@@ -64,7 +64,7 @@ export function Nav() {
           >
             J
           </span>
-          Ngoc Hui
+          Ngoc (Jade) Hui
         </Link>
 
         {/* Desktop links */}

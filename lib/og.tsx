@@ -116,7 +116,7 @@ export function OgCard({ eyebrow, title, description, image }: OgCardProps) {
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 24, fontWeight: 700, color: ogColors.ink }}>
-              Ngoc Hui
+              Ngoc (Jade) Hui
             </div>
             <div style={{ display: "flex", fontSize: 20, color: ogColors.charcoal }}>
               jade-hui-portfolio.vercel.app

@@ -37,9 +37,12 @@ export default async function HomePage() {
   const recentPosts = posts.slice(0, 3);
 
   const stats = [
-    { value: projects.length, label: "Case studies" },
+    { value: projects.length, label: "Projects" },
     { value: posts.length, label: "Devlog posts" },
-    { value: "UX/UI", label: "Design background" },
+    {
+      value: posts.filter((post) => post.frontmatter.demo).length,
+      label: "Playable demos",
+    },
   ];
 
   return (
@@ -56,13 +59,13 @@ export default async function HomePage() {
             </p>
 
             <h1 style={enterDelay(80)} className="motion-enter mt-6 font-display text-4xl font-medium leading-[1.12] text-ink sm:text-5xl lg:text-[2.85rem]">
-              Computer Science student building{" "}
-              <span className="whitespace-nowrap text-jade-deep">full-stack apps</span> — with a
-              design background that shapes how I build.
+              Building{" "}
+              <span className="whitespace-nowrap text-jade-deep">full-stack applications</span>{" "}
+              with a background in UX/UI design.
             </h1>
             <p style={enterDelay(160)} className="motion-enter mt-6 max-w-xl text-lg leading-8 text-charcoal">
-              I'm Jade — currently studying CS at Cal State East Bay, sharing
-              what I build and learn as I go.
+              I'm Jade, a Computer Science student at Cal State East Bay,
+              exploring the intersection of design and software engineering.
             </p>
 
             <div style={enterDelay(240)} className="motion-enter mt-8 flex flex-wrap gap-3">

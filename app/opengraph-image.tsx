@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { OgCard, ogContentType, ogSize, publicImageDataUrl } from "@/lib/og";
 
-export const alt = "Ngoc Hui — Computer Science student building full-stack apps";
+export const alt = "Ngoc (Jade) Hui — Computer Science student building full-stack apps";
 export const size = ogSize;
 export const contentType = ogContentType;
 

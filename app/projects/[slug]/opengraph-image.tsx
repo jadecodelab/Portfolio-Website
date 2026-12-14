@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getAllProjects, getProjectBySlug } from "@/lib/mdx";
 import { OgCard, ogContentType, ogSize, publicImageDataUrl } from "@/lib/og";
 
-export const alt = "Project case study by Ngoc Hui";
+export const alt = "Project case study by Ngoc (Jade) Hui";
 export const size = ogSize;
 export const contentType = ogContentType;
 

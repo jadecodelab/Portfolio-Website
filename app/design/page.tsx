@@ -2,7 +2,7 @@ import { designProjects } from "@/lib/design";
 import { revealDelay } from "@/lib/motion";
 
 export const metadata = {
-  title: "Design | Ngoc Hui",
+  title: "Design | Ngoc (Jade) Hui",
 };
 
 export default function DesignPage() {

@@ -4,7 +4,7 @@ import { getAllDevlogPosts } from "@/lib/mdx";
 import { enterDelay } from "@/lib/motion";
 
 export const metadata = {
-  title: "Devlog | Ngoc Hui",
+  title: "Devlog | Ngoc (Jade) Hui",
   description:
     "Short write-ups of what I build, what breaks, and how I fix it: real CRM work, The Odin Project, and personal projects.",
 };

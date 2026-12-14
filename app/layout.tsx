@@ -16,12 +16,12 @@ const siteDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jade-hui-portfolio.vercel.app"),
-  title: "Ngoc Hui | Full-stack Developer",
+  title: "Ngoc (Jade) Hui | Full-stack Developer",
   description: siteDescription,
   openGraph: {
     type: "website",
-    siteName: "Ngoc Hui",
-    title: "Ngoc Hui | Full-stack Developer",
+    siteName: "Ngoc (Jade) Hui",
+    title: "Ngoc (Jade) Hui | Full-stack Developer",
     description: siteDescription,
     url: "/",
   },

@@ -26,7 +26,7 @@ export async function generateMetadata({
   const post = await getCompiledDevlogPostBySlug(slug);
 
   return {
-    title: post ? `${post.frontmatter.title} | Ngoc Hui` : "Devlog | Ngoc Hui",
+    title: post ? `${post.frontmatter.title} | Ngoc (Jade) Hui` : "Devlog | Ngoc (Jade) Hui",
     description: post?.frontmatter.summary,
   };
 }
