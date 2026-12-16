@@ -60,9 +60,6 @@ The fix adds Back and the ← key to Start. [PR #3790, "Setup: Back on the Start
 - Check the docs to tell a bug from a design choice.
 - Run the tests before changing anything, so you know what "normal" looks like.
 - `ENOENT` from `spawnSync` means the program it tried to run isn't installed. Read the error before suspecting the code.
-- Keep the project in the Linux home folder (`~`) and open it through VS Code's WSL extension, or everything runs slower.
-- localStorage is kept per address, so a fresh data folder didn't reset the setup screens. Running on a second port (5272) did.
-
 ## Result
 
 - Built and ran a large TypeScript project (React, Node, Electron, mobile) on Windows through WSL.
