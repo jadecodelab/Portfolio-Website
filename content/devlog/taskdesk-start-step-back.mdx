@@ -1,11 +1,12 @@
 ---
 title: "Fixing a Bug in Taskdesk"
 date: "2026-12-15"
-summary: "Added the missing Back button to the last step of Taskdesk's first-run setup. PR is open, waiting on review."
+summary: "Found an unreported bug in Taskdesk's first-run setup by using the app like a designer. My fix was merged on Dec 17."
 tags:
   - "Open Source"
   - "TypeScript"
   - "React"
+  - "UX"
   - "WSL"
 links:
   - label: "Issue #3752"
@@ -14,54 +15,68 @@ links:
     href: "https://github.com/taskdeskdev/taskdesk/pull/3790"
 ---
 
-## Why
+## The situation
 
-I applied to Taskdesk's Student Software Engineer role, and they said picking up an open issue helps an application stand out. So I contributed a fix.
+I applied for Taskdesk's Student Software Engineer role, and the team said that picking up an open issue helps an application stand out. So I set out to contribute a real fix to their open-source repo.
 
-## The bug
+## The problem: nothing left to pick up
 
-In first-run setup, every step has a Back button and a ← key except the last one, Start. Taskdesk's docs say Back always returns to the screen before, so it's a bug, not a design choice. I filed it as [#3752](https://github.com/taskdeskdev/taskdesk/issues/3752).
+Taskdesk is a busy project, with about 126 open issues and 190 open PRs, and small issues get fixed within hours. Every issue I picked was already fixed, claimed, or not wanted.
 
-The fix adds Back and the ← key to Start. [PR #3790, "Setup: Back on the Start step"](https://github.com/taskdeskdev/taskdesk/pull/3790) is open and waiting on maintainer review. It hasn't been merged.
+## What I did differently: I used the app like a designer
 
-<div className="space-y-8">
-  <figure>
-    <img
-      src="/devlog/taskdesk/before-start-step-no-back.png"
-      alt="Taskdesk's Start setup step with no Back button"
-      className="w-full rounded-md border border-ink/10"
-    />
-    <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
-      Before: no Back button or ← key on Start
-    </figcaption>
-  </figure>
+Instead of searching the issue list again, I ran Taskdesk from my own build and went through the first-run setup the way a new user would. The last step, Start, was the only one with no Back button, and the ← key did nothing there. Once you reached it, you couldn't go back.
 
-  <figure>
-    <img
-      src="/devlog/taskdesk/after-start-step-back.png"
-      alt="Taskdesk's Start setup step with a Back button and ← key hint"
-      className="w-full rounded-md border border-ink/10"
-    />
-    <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
-      After: Back and ← on Start, running from my own build
-    </figcaption>
-  </figure>
-</div>
+Before calling it a bug, I checked the project's docs. They say Back always returns to the screen before, so this was a real bug, not a design choice. Nobody had reported it, so I filed [issue #3752](https://github.com/taskdeskdev/taskdesk/issues/3752) with before and after screenshots and claimed it.
 
-## Challenges
+<figure>
+  <img
+    src="/devlog/taskdesk/before-start-step-no-back.png"
+    alt="Taskdesk's Start setup step with no Back button"
+    className="w-full rounded-md border border-ink/10"
+  />
+  <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
+    Before: no Back button or ← key on Start
+  </figcaption>
+</figure>
 
-- **Finding an open issue.** The repo has 126 open issues and about 190 open PRs, and small issues get fixed within hours. So I used the app myself and found a bug nobody had reported.
-- **WSL.** Taskdesk only runs on Windows through WSL, which I had to set up from scratch.
-- **Failing tests.** Two tests failed with `spawnSync unzip ENOENT` because unzip wasn't installed, not because of the code.
+## Getting it running
+
+Taskdesk is a large TypeScript project (React, Node, Electron and mobile apps), and on Windows it only runs through WSL, which I set up from scratch. My first test run failed with `spawnSync unzip ENOENT`. ENOENT means the program the test tried to run wasn't installed, so the fix was installing unzip, not changing code. After that the full suite ran green: 5,723 tests, 0 failed.
+
+## The fix
+
+I added a Back button and the ← key to the Start step, hidden while setup is starting. It uses the project's shared button and key styles, so it matches every other step. Typecheck, tests and the design check all passed, and I tested it by hand in a fresh setup.
+
+<figure>
+  <img
+    src="/devlog/taskdesk/after-start-step-back.png"
+    alt="Taskdesk's Start setup step with a Back button and ← key hint"
+    className="w-full rounded-md border border-ink/10"
+  />
+  <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
+    After: Back and ← on Start, running from my own build
+  </figcaption>
+</figure>
+
+## The result
+
+I opened [PR #3790, "Setup: Back on the Start step"](https://github.com/taskdeskdev/taskdesk/pull/3790) on Dec 15. A maintainer merged it on Dec 17, and it closed my issue.
+
+<figure>
+  <img
+    src="/devlog/taskdesk/pr-merged.png"
+    alt="GitHub banner reading 'Pull request successfully merged and closed' on PR #3790"
+    className="w-full rounded-md border border-ink/10"
+  />
+  <figcaption className="mt-2 text-center text-sm leading-6 text-charcoal">
+    PR #3790 merged on Dec 17
+  </figcaption>
+</figure>
 
 ## Lessons
 
 - Read an issue's closed PRs and review comments before picking it. Open doesn't mean wanted.
 - Check the docs to tell a bug from a design choice.
 - Run the tests before changing anything, so you know what "normal" looks like.
-- `ENOENT` from `spawnSync` means the program it tried to run isn't installed. Read the error before suspecting the code.
-## Result
-
-- Built and ran a large TypeScript project (React, Node, Electron, mobile) on Windows through WSL.
-- Full test suite green: 5,723 tests, 5,688 passed, 0 failed, 35 skipped.
-- Filed issue #3752 and opened PR #3790, now waiting on maintainer review.
+- My design background is a debugging tool. I found a bug nobody had reported by noticing an inconsistency in the flow, then confirmed it against the docs.
